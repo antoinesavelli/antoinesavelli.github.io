@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antoine Savelli · Data operations</title>
+  <meta name="description" content="Data operations: I make tedious data processes run themselves, checks included, from survey research to market data and AI output checks." />
+  <link rel="canonical" href="https://antoine-savelli.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Antoine Savelli · Data operations" />
+  <meta property="og:description" content="Data operations: I make tedious data processes run themselves, checks included, from survey research to market data and AI output checks." />
+  <meta property="og:url" content="https://antoine-savelli.com/" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjRjJGMkYyIi8+CiAgPHRleHQgeD0iMyIgeT0iMjQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxYzFjMWMiPkE8L3RleHQ+CiAgPHRleHQgeD0iMTYiIHk9IjI0IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZmlsbD0iIzQ1NkI1MSI+UzwvdGV4dD4KPC9zdmc+" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><span class="nav-name">Antoine</span><em class="nav-last"> Savelli</em></a>
+    <ul class="nav-links">
+      <li><a href="/ai-implementation">Case studies</a></li>
+      <li><a href="/work">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="#connect">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="home">
+    <section class="band hero-band">
+      <div class="wrap hero">
+        <div class="hero-text">
+          <p class="eyebrow">Data operations</p>
+          <h1>Antoine <em>Savelli</em></h1>
+          <p class="lead">I make tedious data processes run themselves, checks included, so people's attention goes to the calls that need judgment.</p>
+          <p>I started with survey and research data, at Oregon Tech, Stanford, HarrisX and SimpsonScarborough, and now work with market data in Paramo, my research system for systematic equities. More and more, the check is whether an AI model's output holds up before anyone relies on it.</p>
+          <p class="actions"><a class="button" href="#portfolio">See the work</a> <a class="button-quiet" href="/assets/antoine-savelli-resume.pdf">Résumé (PDF)</a></p>
+        </div>
+        <img class="portrait" src="/assets/portrait.jpg" alt="Antoine Savelli" width="600" height="416" />
+      </div>
+    </section>
+
+    <section id="portfolio" class="band work-band" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h">Selected work</h2>
+        <ul class="cards">
+          <li><a class="card" href="/ai-implementation#vendor"><span class="card-kind">AI evaluation</span><span class="card-name">Replacing a vendor with an LLM</span><span class="card-what">At SimpsonScarborough I benchmarked an LLM against the firm's survey-coding vendor on pre-coded client data. It came within 5 to 10%, and the firm ended the $50k annual contract.</span><span class="card-go">Read the case</span></a></li>
+          <li><a class="card" href="/approach#rules"><span class="card-kind">Directing AI agents</span><span class="card-name">Testing how I direct agents</span><span class="card-what">I write no code by hand. On 6 tasks with hidden tests, one agent working alone passed 85% and plan-and-delegate teams of agents 73%, at about a third of the cost.</span><span class="card-go">See the benchmark</span></a></li>
+          <li><a class="card" href="/work#pruvera"><span class="card-kind">Model benchmarking</span><span class="card-name">pruvera</span><span class="card-what">A benchmark I designed that runs local AI models through a coding-agent harness on planted defects. In one case, none of 14 models asked before editing a file the rules said to ask about first.</span><span class="card-go">See pruvera</span></a></li>
+          <li><a class="card" href="/ai-implementation#etl"><span class="card-kind">ETL</span><span class="card-name">Live ETL pipeline</span><span class="card-what">At SimpsonScarborough I built a pipeline in SQL, with AI assistance, from Qualtrics into Google BigQuery, feeding a Tableau dashboard. It replaced daily manual data pulls.</span><span class="card-go">Read the case</span></a></li>
+          <li><a class="card" href="/work#paramo"><span class="card-kind">Market data quality</span><span class="card-name">Price data checks</span><span class="card-what">In Paramo, a full-universe scan found split errors in 1,182 of 16,163 symbols, and a cross-check of vendors cut sampled price mismatches from 22.5% to 0.8%.</span><span class="card-go">See the checks</span></a></li>
+          <li><a class="card" href="/work#paramo"><span class="card-kind">Market data quality</span><span class="card-name">Point-in-time data</span><span class="card-what">Paramo's backtests could read FINRA short-interest data about a week before FINRA published it. Each record now carries the date it became public and is served only from that date.</span><span class="card-go">See the fix</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap cols">
+        <section aria-labelledby="exp-h">
+          <h2 id="exp-h">Experience</h2>
+          <p class="edu"><a href="/assets/antoine-savelli-resume.pdf">Résumé (PDF)</a></p>
+          <ul class="cv">
+            <li><strong>Data Operations Lead, Founder</strong>, Paramo<span class="cv-when">Jan 2026 – present</span></li>
+            <li><strong>Research Analyst</strong>, SimpsonScarborough<span class="cv-when">Jun 2024 – Dec 2025</span></li>
+            <li><strong>Market Research Analyst</strong>, HarrisX<span class="cv-when">Jun 2022 – May 2024</span></li>
+            <li><strong>Research Design Consultant</strong>, Stanford University<span class="cv-when">Feb 2022 – Apr 2022</span></li>
+            <li><strong>Research Assistant</strong>, Oregon Institute of Technology<span class="cv-when">Jun 2021 – Feb 2022</span></li>
+          </ul>
+          <p class="edu">B.S. in Applied Psychology, minor in Applied Statistics.</p>
+          <p class="edu">A supplement, my <a href="/cognitive-profile">cognitive profile</a>, comes from an aptitude assessment.</p>
+        </section>
+        <section id="skills" aria-labelledby="skills-h">
+          <h2 id="skills-h">Skills</h2>
+          <dl class="skills">
+            <dt>Data operations</dt>
+            <dd>ETL processes and pipeline design, Google BigQuery, data quality checks, data validation, data reconciliation, point-in-time data, market data (US equities), corporate actions, reference data, duplicate detection</dd>
+            <dt>AI evaluation</dt>
+            <dd>LLM output evaluation, benchmarking, evaluation design, data labeling and annotation guidelines, prompt engineering, RAG evaluation, red-teaming, automated testing, change control</dd>
+            <dt>Directing AI agents</dt>
+            <dd>I write no code by hand. I direct AI coding agents through written rules, coded tests, approval gates and benchmarks of agent instructions. Through them I work with pandas, Git, Linux, pytest, Parquet, scheduled jobs and Ollama.</dd>
+            <dt>Tools I use directly</dt>
+            <dd>SQL, Python and R (AI-assisted), SPSS, Microsoft Excel and VBA, Qualtrics, Tableau</dd>
+            <dt>Research</dt>
+            <dd>Survey design, survey weighting and crosstabs, statistical analysis, experiment design, pre-registration, A/B testing, root cause analysis, market segmentation, thematic coding</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+
+    <section id="connect" class="band contact-band" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Get in touch</h2>
+        <p>Open to data operations roles in AI evaluation and data quality, and in financial and market data. Arlington, VA, open to remote.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:antoine.savelli@outlook.com">antoine.savelli@outlook.com</a></li>
+          <li><a href="tel:+14088333360">408.833.3360</a></li>
+          <li><a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a></li>
+          <li><a href="https://github.com/antoinesavelli">GitHub</a></li>
+          <li><a href="/assets/antoine-savelli-resume.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="/controls">Controls mapped to SR 26-2</a> · <a href="mailto:antoine.savelli@outlook.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+  </footer>
+</body>
+</html>

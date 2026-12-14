@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case studies · Antoine Savelli</title>
+  <meta name="description" content="Three case studies from SimpsonScarborough: an LLM benchmarked against a $50k survey-coding vendor, a live ETL pipeline into Google BigQuery, and scripted survey data cleaning." />
+  <link rel="canonical" href="https://antoine-savelli.com/ai-implementation" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Case studies · Antoine Savelli" />
+  <meta property="og:description" content="Three case studies from SimpsonScarborough: an LLM benchmarked against a $50k survey-coding vendor, a live ETL pipeline into Google BigQuery, and scripted survey data cleaning." />
+  <meta property="og:url" content="https://antoine-savelli.com/ai-implementation" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjRjJGMkYyIi8+CiAgPHRleHQgeD0iMyIgeT0iMjQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxYzFjMWMiPkE8L3RleHQ+CiAgPHRleHQgeD0iMTYiIHk9IjI0IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZmlsbD0iIzQ1NkI1MSI+UzwvdGV4dD4KPC9zdmc+" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><span class="nav-name">Antoine</span><em class="nav-last"> Savelli</em></a>
+    <ul class="nav-links">
+      <li><a href="/ai-implementation" aria-current="page">Case studies</a></li>
+      <li><a href="/work">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/#connect">Contact</a></li>
+    </ul>
+  </nav>
+  <main class="approach">
+    <header class="approach-intro">
+      <h1>Case studies</h1>
+      <p class="lead">Three projects from my time as a Research Analyst at SimpsonScarborough, 2024 to 2025. Each began with a slow or costly step, and each result was measured.</p>
+    </header>
+
+    <section class="principle" id="vendor" aria-labelledby="vendor-h">
+      <h2 id="vendor-h">Replacing a survey-coding vendor with an LLM</h2>
+      <div class="example">
+        <dl>
+          <dt>Problem</dt><dd>The research team relied on a vendor platform, under a $50k annual contract, to code open-ended survey responses.</dd>
+          <dt>What I did</dt><dd>I built an LLM pipeline to code the responses and benchmarked it against the vendor on pre-coded data from past client projects, comparing thematic grouping and sentiment. I wrote the prompt standards and internal guides that kept the team's LLM-assisted analysis consistent and auditable.</dd>
+          <dt>Result</dt><dd>The LLM came within 5 to 10% of the vendor on both. I presented the benchmark to the decision-maker, and the firm ended the vendor's $50k annual contract.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="principle" id="etl" aria-labelledby="etl-h">
+      <h2 id="etl-h">A live ETL pipeline from Qualtrics to BigQuery</h2>
+      <div class="example">
+        <dl>
+          <dt>Problem</dt><dd>The Data Operations team pulled survey data by hand every day to feed its reporting, which slowed turnaround and let errors in.</dd>
+          <dt>What I did</dt><dd>I built a live ETL pipeline, using SQL, from Qualtrics into Google BigQuery that feeds a Tableau dashboard for the Data Operations team and external stakeholders. AI tools helped me work through the Qualtrics API, the vendor's documentation and Tableau's configuration.</dd>
+          <dt>Result</dt><dd>The pipeline replaced the daily manual data pulls.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="principle" id="cleaning" aria-labelledby="cleaning-h">
+      <h2 id="cleaning-h">Scripts for survey data cleaning</h2>
+      <div class="example">
+        <dl>
+          <dt>Problem</dt><dd>Every project began by cleaning survey exports, standardizing formats and getting files ready for analysis. Done by hand, it was slow and let errors in.</dd>
+          <dt>What I did</dt><dd>I used AI tools to write and refine Python and R scripts and Excel macros that automated the most repetitive cleaning steps, testing and adjusting each script before using it.</dd>
+          <dt>Result</dt><dd>Data preparation took two to eight hours less per project cycle, depending on scope, and became repeatable across projects.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <p>How I use AI so the result can be trusted is on <a href="/approach">Approach</a>, and my current work is on <a href="/work">Work</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="/controls">Controls mapped to SR 26-2</a> · <a href="mailto:antoine.savelli@outlook.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+  </footer>
+</body>
+</html>
