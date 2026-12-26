@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://antoine-savelli.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antoine Savelli · Data operations</title>
+  <meta name="description" content="Data operations: I make tedious data processes run themselves, checks included, from survey research to market data and AI output checks." />
+  <link rel="canonical" href="https://antoine-savelli.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Antoine Savelli · Data operations" />
+  <meta property="og:description" content="Data operations: I make tedious data processes run themselves, checks included, from survey research to market data and AI output checks." />
+  <meta property="og:url" content="https://antoine-savelli.com/" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/count.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <ul class="nav-links">
+      <li><a href="/work">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/working-with-me">Working with me</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="#connect">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="home">
+    <section class="marked">
+      <div class="hero">
+        <h1 class="name"><img src="/assets/ink/name.png" alt="Antoine Savelli" width="1400" height="245" /></h1>
+        <div class="hero-text">
+          <p class="lead">I make tedious data processes run themselves, checks included, so people's attention goes to the calls that need judgment.</p>
+          <p>I started in survey research. At SimpsonScarborough I got to work setting up a process to automatically create the survey variables and clean them. Now I work with market data in <a href="/market-data">Paramo</a>, my research system for systematic equities, where AI agents write the code. When an AI edits a protected file without asking, it doesn't surprise me, and it's why I check.</p>
+          <p class="actions"><a class="go" href="#portfolio">See the work</a> <a class="go" href="/working-with-me">Working with me</a> <a class="go" href="/assets/antoine-savelli-resume.pdf">Résumé (PDF)</a></p>
+        </div>
+        <img class="portrait" src="/assets/portrait.jpg" alt="Antoine Savelli" width="600" height="416" />
+        <div class="side">
+          <ul>
+            <li class="tick">Open to data operations roles</li>
+            <li class="tick">Remote or around Arlington, VA</li>
+            <li class="tick">Available after January 15, 2027</li>
+            <li class="tick">Authorized to work in the US, no sponsorship needed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" aria-labelledby="work-h">
+      <h2 id="work-h" class="sr-only">Selected work</h2>
+      <article class="first marked">
+        <p class="side see"><img src="/assets/ink/see-this.png" alt="See this" width="320" height="83" /><img src="/assets/ink/arrow.png" alt="" width="240" height="100" /></p>
+        <h3>Price data checks</h3>
+        <div class="beside">
+          <div>
+            <div class="ba"><div><img class="was" src="/assets/ink/before.png" alt="Before:" width="230" height="97" /><b>22.5%</b></div><img class="to" src="/assets/ink/arrow-thin.png" alt="" width="230" height="65" /><div><img class="is" src="/assets/ink/after.png" alt="After:" width="210" height="100" /><img class="now" src="/assets/ink/0.8-percent.png" alt="0.8%" width="300" height="126" /></div></div>
+            <p class="ba-what">Sampled prices that didn't match: 22.5% before the dividend rebuild, 0.8% after.</p>
+            <p>In Paramo, a separate full-universe scan found split errors in 1,182 of 16,163 symbols. A public sample runs the same kinds of check on made-up data.</p>
+            <p><a class="go" href="/market-data#price-checks">See the checks</a></p>
+          </div>
+          <img class="art" src="/assets/ink/drawing-prices.png" alt="" width="600" height="400" />
+        </div>
+      </article>
+      <article class="job marked">
+        <div class="beside">
+          <div>
+            <h3>Replacing a vendor with an LLM</h3>
+            <p>At SimpsonScarborough I benchmarked an LLM against the firm's survey-coding vendor on pre-coded client data, and presented the results.</p>
+            <p><a class="go" href="/ai-implementation#vendor">Read the case</a></p>
+          </div>
+          <img class="art" src="/assets/ink/drawing-scale.png" alt="" width="600" height="400" />
+        </div>
+        <div class="side"><p class="tick">The firm ended the vendor's contract.</p></div>
+      </article>
+      <article class="job marked">
+        <div class="beside flip">
+          <img class="art" src="/assets/ink/drawing-race.png" alt="" width="600" height="400" />
+          <div>
+            <h3>Testing how I direct agents</h3>
+            <p>AI coding agents write the code in my projects, so I tested how best to direct them. On 6 tasks with hidden tests, one agent working alone did about as well as teams of agents. The teams cost 1.6 to 3.2 times as much.</p>
+            <p><a class="go" href="/approach#benchmark">See the benchmark</a></p>
+          </div>
+        </div>
+        <div class="side"><p class="limit"><b>Limitation.</b> The test is small, at 6 tasks.</p></div>
+      </article>
+      <article class="job marked">
+        <h3>Point-in-time data</h3>
+        <p>Paramo's backtests could read FINRA short-interest data about a week before FINRA published it.</p>
+        <p><a class="go" href="/market-data#point-in-time">See the fix</a></p>
+        <div class="side fixed"><img src="/assets/ink/fixed.png" alt="Fixed:" width="230" height="88" /><p>Backtests now wait until each record is public.</p></div>
+      </article>
+      <img class="pen-line" src="/assets/ink/line.png" alt="" width="1500" height="54" />
+      <ul class="rows">
+        <li><h3><img class="hand" src="/assets/ink/head-live-etl.png" alt="Live ETL" width="145" height="33" /> pipeline</h3><div><p>At SimpsonScarborough I built a pipeline in SQL, with AI assistance, from Qualtrics into Google BigQuery, feeding a Tableau dashboard. It replaced daily manual data pulls.</p><p><a class="go" href="/ai-implementation#etl">Read the case</a></p></div></li>
+        <li><h3><img class="hand" src="/assets/ink/head-pruvera.png" alt="pruvera" width="141" height="37" /></h3><div><p>A benchmark I designed that tests local AI models on seven kinds of work with known answers. Local models cleared the bar for five. Claude keeps the other two.</p><p><a class="go" href="/ai-evaluation#pruvera-h">See pruvera</a></p></div></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="exp-h">
+      <h2 id="exp-h"><img class="hand" src="/assets/ink/head-experience.png" alt="Experience" width="260" height="56" /></h2>
+      <ul class="rows jobs">
+        <li><span class="when">Jan 2026 – present</span><span><strong>Data Operations Analyst, Founder</strong>, Paramo</span></li>
+        <li><span class="when">Jun 2024 – Dec 2025</span><span><strong>Research Analyst</strong>, SimpsonScarborough</span></li>
+        <li><span class="when">Jan 2023 – Dec 2023</span><span><strong>Market Research Analyst</strong>, HarrisX</span></li>
+        <li><span class="when">Feb 2022 – Apr 2022</span><span><strong>Research Design Consultant</strong>, independent</span></li>
+        <li><span class="when">Jun 2021 – Aug 2021</span><span><strong>Research Assistant</strong>, Oregon Institute of Technology</span></li>
+      </ul>
+      <p class="under">B.S. in Applied Psychology, minor in Applied Statistics. <a class="go" href="/assets/antoine-savelli-resume.pdf">Résumé (PDF)</a></p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h"><img class="hand" src="/assets/ink/head-skills.png" alt="Skills" width="135" height="56" /></h2>
+      <dl class="rows">
+        <dt>Data operations</dt>
+        <dd>ETL pipelines, Google BigQuery, data quality checks, validation and reconciliation, point-in-time market data for US equities, corporate actions, reference data, duplicate detection</dd>
+        <dt>AI evaluation</dt>
+        <dd>LLM and RAG evaluation, benchmark design, data labeling guidelines, prompt engineering, red-teaming, automated testing, change control</dd>
+        <dt>Directing AI agents</dt>
+        <dd>AI coding agents write the code under rules and tests I set, with approval gates on risky steps. I test their output and benchmark their instructions. Through them I work with Python, pandas, Git, Linux, pytest, Parquet, scheduled jobs and Ollama.</dd>
+        <dt>Tools I use hands on</dt>
+        <dd>SQL, R, SPSS, Microsoft Excel and VBA, Qualtrics, Tableau</dd>
+        <dt>Research</dt>
+        <dd>Survey design, survey weighting and crosstabs, statistical analysis, experiment design, pre-registration, A/B testing, root cause analysis, market segmentation, thematic coding</dd>
+        <dt>Languages</dt>
+        <dd>English and French</dd>
+      </dl>
+    </section>
+
+    <section id="connect" class="contact marked" aria-labelledby="contact-h">
+      <h2 id="contact-h"><img class="hand" src="/assets/ink/head-get-in-touch.png" alt="Get in touch" width="235" height="47" /></h2>
+      <p>Open to data operations roles in AI evaluation and data quality, and in financial and market data. Arlington, VA, open to remote.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:antoine@antoine-savelli.com">antoine@antoine-savelli.com</a></li>
+        <li><a href="tel:+14088333360">408.833.3360</a></li>
+        <li><a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a></li>
+        <li><a href="https://github.com/antoinesavelli">GitHub</a></li>
+        <li><a href="/assets/antoine-savelli-resume.pdf">Résumé (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="mailto:antoine@antoine-savelli.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+    <p><a href="/controls">Controls mapped to SR 26-2</a> · <a href="/corsica">Corsica</a></p>
+  </footer>
+</body>
+</html>

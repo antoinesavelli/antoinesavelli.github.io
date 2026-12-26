@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://antoine-savelli.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market data · Antoine Savelli</title>
+  <meta name="description" content="Paramo, my research and backtesting system for US equities, with the data errors its checks have found." />
+  <link rel="canonical" href="https://antoine-savelli.com/market-data" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Market data · Antoine Savelli" />
+  <meta property="og:description" content="Paramo, my research and backtesting system for US equities, with the data errors its checks have found." />
+  <meta property="og:url" content="https://antoine-savelli.com/market-data" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/count.js" defer></script>
+  <link rel="stylesheet" href="/assets/slides.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><img src="/assets/ink/name-small.png" alt="Antoine Savelli" width="360" height="63" /></a>
+    <ul class="nav-links">
+      <li><a href="/work" aria-current="true">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/working-with-me">Working with me</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/#connect">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="work market">
+    <nav class="work-menu" aria-label="Work pages">
+      <ul>
+        <li><a href="/work"><span aria-hidden="true">&larr;</span> Back to Work</a></li>
+        <li><a href="/market-data" aria-current="page">Market data</a></li>
+        <li><a href="/ai-evaluation">AI evaluation</a></li>
+        <li><a href="/ai-controls">AI controls</a></li>
+        <li><a href="/ai-implementation">Past jobs</a></li>
+      </ul>
+    </nav>
+
+    <section class="project" aria-labelledby="paramo-h">
+      <h1 id="paramo-h"><img class="hand" src="/assets/ink/head-paramo.png" alt="Paramo," width="232" height="76" /> market data for research and backtesting</h1>
+      <img class="art" src="/assets/ink/drawing-paramo.png" alt="Price bars climb and then fall. A magnifying glass is over the peak, where one bar is green." width="600" height="400" />
+      <p class="name-means">Short for parabolic momentum, my first strategy, which failed.</p>
+      <p class="lead">Paramo is my self-directed research system for US equities. AI coding agents write the code. I set the rules and tests, and I check what they produce.</p>
+      <p>Paramo is a research and backtesting system with a built execution path to a broker. It is not trading.</p>
+      <p>Its data pipeline pulls market, filings and short-interest data from vendor and public sources, including SEC EDGAR and FINRA. The data's correctness rules run as automated tests.</p>
+      <div class="finds">
+        <div class="find" id="point-in-time">
+          <div>
+            <p class="fl-label">Point-in-time data</p>
+            <h3>Backtests could see data before it was public</h3>
+          </div>
+          <dl>
+            <dt>Caught</dt><dd>FINRA short-interest data could be read about a week before FINRA published it.</dd>
+            <dt>Fixed</dt><dd>Each record is now held back until it is public. New records carry the date, and older ones get a fixed delay.</dd>
+            <dt>Now</dt><dd>Backtests no longer see it early.</dd>
+          </dl>
+        </div>
+        <div class="find" id="price-checks">
+          <div>
+            <p class="fl-label">Price data checks</p>
+            <h3>Three kinds of error in the price history</h3>
+            <div class="ba"><div><img class="was" src="/assets/ink/before.png" alt="Before:" width="230" height="97" /><b>22.5%</b></div><img class="to" src="/assets/ink/arrow-thin.png" alt="" width="230" height="65" /><div><img class="is" src="/assets/ink/after.png" alt="After:" width="210" height="100" /><img class="now" src="/assets/ink/0.8-percent.png" alt="0.8%" width="300" height="126" /></div></div>
+            <p class="ba-what">Sampled prices that didn't match: 22.5% before the dividend rebuild, 0.8% after</p>
+          </div>
+          <dl>
+            <dt>Splits</dt><dd>1,182 of 16,163 symbols had severe split errors. The history was fetched again and checked.</dd>
+            <dt>Dividends</dt><dd>Adjusted prices were mixed into an as-traded dataset. Most affected stocks were rebuilt, and a smaller group is waiting for the same fix.</dd>
+            <dt>Duplicates</dt><dd>214 renamed-ticker pairs made companies count twice. They are now filtered.</dd>
+          </dl>
+          <figure class="chart">
+            <figcaption>A missed stock split can look like a crash</figcaption>
+            <p class="chart-sub">In a 2-for-1 split, each share becomes two at half the price.</p>
+            <div class="price">
+              <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="With the split missed, a made-up price drops by half in one day. With the split applied, it is steady across that day."><line class="rule" x2="1000" y1="300" y2="300"/><line class="rule" x2="1000" y1="206" y2="206"/><line class="rule" x2="1000" y1="112" y2="112"/><line class="rule" x2="1000" y1="19" y2="19"/><polyline points="0,22 8,25 17,30 25,36 33,43 42,47 50,52 58,53 67,58 75,53 83,56 92,61 100,53 108,58 117,55 125,55 133,58 142,60 150,57 158,61 167,62 175,60 183,63 192,67 200,67 208,71 217,71 225,71 233,69 242,73 250,67 258,64 267,61 275,65 283,68 292,69 300,61 308,70 317,68 325,70 333,67 342,64 350,61 358,58 367,58 375,56 383,59 392,60 400,60 408,53 417,46 425,47 433,52 442,44 450,46 458,52 467,53 475,49 483,46 492,41 500,175"/><polyline class="fixed" points="0,161 8,163 17,165 25,168 33,172 42,174 50,176 58,177 67,179 75,176 83,178 92,181 100,176 108,179 117,177 125,177 133,179 142,180 150,179 158,180 167,181 175,180 183,181 192,184 200,183 208,185 217,185 225,186 233,184 242,186 250,184 258,182 267,181 275,182 283,184 292,184 300,180 308,185 317,184 325,185 333,183 342,182 350,180 358,179 367,179 375,178 383,180 392,180 400,180 408,177 417,173 425,173 433,176 442,172 450,173 458,176 467,177 475,174 483,173 492,171 500,175 508,176 517,178 525,177 533,180 542,177 550,176 558,176 567,176 575,179 583,179 592,177 600,179 608,175 617,181 625,183 633,185 642,186 650,188 658,191 667,190 675,190 683,190 692,187 700,188 708,187 717,186 725,187 733,189 742,191 750,190 758,191 767,194 775,193 783,196 792,194 800,196 808,195 817,194 825,197 833,199 842,197 850,196 858,200 867,198 875,198 883,198 892,199 900,199 908,200 917,203 925,201 933,198 942,200 950,203 958,202 967,204 975,205 983,205 992,202 1000,205"/></svg>
+              <span class="y y30">$30</span><span class="y y20">$20</span><span class="y y10">$10</span><span class="y y0">$0</span>
+              <span class="missed">Split missed</span><span class="applied">Split applied</span><span class="note">2-for-1 split. Nobody lost money.</span>
+            </div>
+            <p class="chart-src">Made-up prices from <a href="https://github.com/antoinesavelli/market-data-checks">my public sample</a>.</p>
+          </figure>
+        </div>
+        <div class="find told">
+          <div>
+            <p class="fl-label">Pipeline monitoring</p>
+            <h3>The first fix wasn't enough</h3>
+          </div>
+          <ol class="story-line">
+            <li><strong>Caught</strong><p>The nightly price update failed. Its log recorded it that night, and no partial days were saved.</p></li>
+            <li><strong>First fix</strong><p>The vendor was refusing requests that came too fast, so I approved a pause between them.</p></li>
+            <li><strong>Still flagged</strong><p>The checks showed the data was still behind, so I asked for a live test.</p></li>
+            <li><strong>Solved</strong><p>Testing found the vendor's undocumented limit. I accepted the slower pace once it filled in two missing days, then the rest followed.</p></li>
+          </ol>
+        </div>
+        <div class="find" id="less-ai">
+          <div>
+            <p class="fl-label">Knowing when not to use AI</p>
+            <h3>Plain code took over part of an AI's job</h3>
+          </div>
+          <dl>
+            <dt>Caught</dt><dd>The AI labeling each day's health check gave different labels to the same evidence, 12 times in 30 days.</dd>
+            <dt>Fixed</dt><dd>Plain code now labels the healthy items. It already gathers the facts and sets how serious each problem is.</dd>
+            <dt>Now</dt><dd>The next nine checks had no contradictions. Data updates and the security scan use no AI.</dd>
+          </dl>
+        </div>
+        <div class="find">
+          <div>
+            <p class="fl-label">Backtest audit</p>
+            <h3>A strategy that passed its tests was retired</h3>
+          </div>
+          <dl>
+            <dt>Caught</dt><dd>A tick-level audit showed the backtest understated losses.</dd>
+            <dt>Decided</dt><dd>That lowered its deflated Sharpe ratio, which scores how likely a result is to be more than luck, given how many strategies were tried. It fell below the 0.95 pass bar, so the strategy was retired without a trade.</dd>
+          </dl>
+        </div>
+        <div class="find find-limit">
+          <p class="fl-label"><img class="hand" src="/assets/ink/head-limitation.png" alt="Limitation" width="140" height="35" /></p>
+          <p>The repository is private. You can run the same kinds of check yourself with the public sample below.</p>
+        </div>
+      </div>
+      <div class="repo-card repo-private">
+        <span class="repo-name"><svg aria-hidden="true" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.2" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><strong>Paramo</strong></span></span>
+        <span class="repo-desc">Private repository, so there is no public link.</span>
+        <span class="repo-meta"><span class="repo-badge">Private</span></span>
+      </div>
+      <a class="repo-card" href="https://github.com/antoinesavelli/market-data-checks">
+        <span class="repo-name"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>antoinesavelli / <strong>market-data-checks</strong></span></span>
+        <span class="repo-desc">SQL checks for split errors, dividend-adjusted prices and look-ahead, run on made-up data with planted errors.</span>
+        <span class="repo-meta"><span class="repo-lang">Python</span><span>MIT License</span><span class="repo-go">View on GitHub</span></span>
+      </a>
+    </section>
+
+    <p class="back"><a class="button-quiet" href="/work"><span aria-hidden="true">&larr;</span> Back to Work</a> <a class="button-quiet" href="/ai-evaluation">AI evaluation <span aria-hidden="true">&rarr;</span></a></p>
+  </main>
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="mailto:antoine@antoine-savelli.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+    <p><a href="/controls">Controls mapped to SR 26-2</a> · <a href="/corsica">Corsica</a></p>
+  </footer>
+</body>
+</html>

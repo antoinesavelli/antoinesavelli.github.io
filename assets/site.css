@@ -1,0 +1,551 @@
+/* Shared stylesheet. The page is a marked-up proof: black print on white paper, a checker's margin down the left
+   with a double rule, and the owner's own pen marks in green. Plain reading: no hidden-until-scroll content, no
+   hover-only content, no tabs. The only expanding panels are the rows on /approach and /ai-implementation. */
+
+/* FONTS: Latin subsets, weights 400 and 600 only (see assets/fonts/NOTICE.txt). One typeface; the other hand on the page is the owner's. */
+@font-face { font-family: 'Libre Franklin'; src: url('/assets/fonts/LibreFranklin-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Libre Franklin'; src: url('/assets/fonts/LibreFranklin-SemiBold.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* TOKENS: every colour and text size on the site comes from here. The rules for using them are in docs/DESIGN.md.
+   Near-black is print, green is the pen, gold marks a limitation only. */
+:root {
+  --forest: #456B51; /* the pen, and the colour of the images in assets/ink */
+  --forest-dark: #34523e; /* words in the margin, and hover on a link */
+  --paper: #fff;
+  --cream: #f4f4f1; /* behind code */
+  --cream-dark: #dededa; /* thin printed lines */
+  --charcoal: #1c1c1c;
+  --mid: #5a5a5a;
+  --light: #9a9a9a;
+  --amber-dark: #6e521b;
+  --rule: #b9c9be; /* the double rule */
+  --t-small: 0.94rem; /* sources, captions, dates, margin notes */
+  --t-box: 1rem; /* text inside a finding */
+  --t-body: 1.0625rem; /* paragraphs */
+  --t-lead: 1.25rem; /* opening lines and small headings */
+  --t-h2: clamp(1.5rem, 3.5vw, 1.9rem);
+  --t-title: clamp(2rem, 5vw, 2.9rem); /* page titles, and the lead project on the home page */
+  --t-big: clamp(2.8rem, 6vw, 4.7rem); /* one number a page */
+  --edge: 15.6rem; /* where the double rule stands */
+  --in: 19.25rem; /* where the text starts */
+  --out: 4rem;
+  --side: 2.5rem; /* where a margin note starts */
+}
+
+/* BASE. The rule is two one-pixel backgrounds, so it runs the whole page and nothing has to be added to the HTML. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body {
+  font-family: 'Libre Franklin', 'Franklin Gothic Book', Arial, sans-serif;
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--charcoal);
+  max-width: 80rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+body, .site-nav, .work-menu {
+  background:
+    linear-gradient(var(--rule), var(--rule)) var(--edge) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) calc(var(--edge) + 5px) 0 / 1px 100% no-repeat,
+    var(--paper);
+}
+main { flex: 1; width: 100%; padding: 2.8rem var(--out) 5rem var(--in); overflow-wrap: break-word; }
+main > * + * { margin-top: 1.1rem; }
+p, ul, ol, dl, blockquote, figure { max-width: 68ch; }
+ul, ol { padding-left: 1.4rem; }
+li + li { margin-top: 0.35rem; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* HEADINGS */
+h1, h2, h3 { font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; color: var(--charcoal); }
+h1 { font-size: var(--t-title); line-height: 1.12; text-wrap: balance; }
+h2 { font-size: var(--t-h2); margin-top: 2.5rem; }
+h3 { font-size: var(--t-lead); margin-top: 1.75rem; }
+/* The one word a title turns on, underlined by hand. */
+h1 em { font-style: normal; padding-bottom: 0.16em; background: url('/assets/ink/underline.png') 0 100% / 100% 0.17em no-repeat; }
+/* A heading in the owner's handwriting. Typed words that follow it start on the next line. */
+.hand { margin: 0 0 0.35rem -0.1rem; }
+
+/* THE MARGIN: a note stands left of the rule, level with the start of the block it belongs to (its nearest .marked).
+   On a narrow screen it goes back into the text, above or below that block. */
+.marked, .find, .example, .cards li { position: relative; }
+.side, .fl-label, .example-label, .card-kind {
+  position: absolute; top: 0; left: calc(var(--side) - var(--in)); width: calc(var(--edge) - var(--side) - 1.4rem);
+  font-size: var(--t-small); line-height: 1.4; color: var(--forest-dark);
+}
+.side p + p, .side li + li { margin-top: 0.8rem; }
+.side ul { list-style: none; padding: 0; }
+.side b { color: inherit; }
+/* A tick beside a note. There are five, so no two neighbours match. */
+.tick, .fl-label { padding-left: 1.95rem; background: url('/assets/ink/tick-4.png') 0 0 / 1.35rem auto no-repeat; }
+.tick:nth-child(4n+1) { background: url('/assets/ink/tick-1.png') 0.2rem 0 / 0.95rem auto no-repeat; }
+.tick:nth-child(4n+2), .find:nth-child(3n+2) .fl-label { background: url('/assets/ink/tick-3.png') 0 0 / 1.45rem auto no-repeat; }
+.tick:nth-child(4n+3), .find:nth-child(3n) .fl-label { background: url('/assets/ink/tick-2.png') 0 0 / 1.45rem auto no-repeat; }
+.tick, .find .fl-label { min-height: 2.1rem; }
+.side .limit, .find.find-limit .fl-label { color: var(--amber-dark); }
+.side .limit { padding-top: 2.7rem; background: url('/assets/ink/limit.png') 0 0 / 1.6rem auto no-repeat; }
+
+/* LINKS */
+a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--forest-dark); }
+a:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.go, .button-quiet { font-weight: 600; }
+.go:hover, .button-quiet:hover, .card:hover .card-go { text-decoration-thickness: 2px; }
+
+/* CODE: inline commit hashes and file names */
+code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--cream);
+  border: 1px solid var(--cream-dark);
+  padding: 0.05em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  background: var(--cream);
+  border: 1px solid var(--cream-dark);
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+strong, b { font-weight: 600; }
+
+/* TABLES: wrap in <div class="table-wrap"> */
+.table-wrap { max-width: 100%; margin-top: 1.1rem; }
+table { border-collapse: collapse; width: 100%; font-size: var(--t-box); line-height: 1.5; }
+th, td { border: 0; border-bottom: 1px solid var(--cream-dark); padding: 0.55rem 0.75rem 0.55rem 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { font-weight: 600; }
+
+/* FIGURE AND QUOTE */
+figure { margin-top: 1.5rem; }
+figcaption { font-size: var(--t-small); color: var(--mid); margin-top: 0.4rem; }
+blockquote { color: var(--mid); }
+
+/* SKIP LINK: first in the tab order, off screen until a keyboard user reaches it */
+.skip { position: absolute; left: -999rem; top: 0.5rem; z-index: 2; padding: 0.6rem 1rem; background: var(--forest); color: var(--paper); }
+.skip:focus { left: 1rem; color: var(--paper); }
+
+/* NAV: the owner's name in the margin (the home page has it as its title instead), plain links in the column */
+.site-nav { position: relative; padding: 1.6rem var(--out) 0 var(--in); }
+.nav-brand { position: absolute; left: calc(var(--side) - 0.2rem); top: 1.7rem; width: 10.6rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0 1.9rem; list-style: none; padding: 0; max-width: none; }
+.nav-links li + li, .work-menu li + li { margin-top: 0; }
+.nav-links a, .work-menu a { display: inline-block; padding: 0.4rem 0 0.5rem; font-size: var(--t-box); font-weight: 600; text-decoration: none; }
+.nav-links a:hover, .work-menu a:hover { text-decoration: underline; }
+/* The page you are on, or the section it belongs to, is underlined by hand. */
+.nav-links a[aria-current], .work-menu a[aria-current] { background: url('/assets/ink/underline.png') 0 100% / 100% 0.36rem no-repeat; text-decoration: none; }
+
+/* FOOTER */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; padding: 0 var(--out) 2.2rem var(--in); }
+.site-footer p { font-size: var(--t-small); color: var(--mid); max-width: none; }
+
+/* APPROACH (/approach and the case studies): an intro, a row that opens for each principle or case, with its number in
+   the owner's hand, and a story. */
+.approach-intro { display: flow-root; }
+.approach-intro .lead, .work-intro .lead, .project > .lead { font-size: var(--t-lead); line-height: 1.5; margin-top: 1.1rem; max-width: 40rem; }
+main.approach > * + *, main.work > * + * { margin-top: 2.5rem; }
+
+/* The five principles and the four cases: a stack of rows that open in place and push the next ones down. They share a name, so the
+   browser closes the open one when another is opened. assets/rows.js only stops the page jumping when it does. */
+.principles { border-top: 1px solid var(--charcoal); }
+.principles .principle { border-bottom: 1px solid var(--cream-dark); }
+.principles summary { position: relative; display: flex; align-items: center; gap: 1rem; padding: 1rem 0; background: var(--paper); cursor: pointer; list-style: none; }
+.principles summary::-webkit-details-marker { display: none; }
+.principles summary h2 { flex: 1; margin: 0; font-size: var(--t-lead); line-height: 1.35; }
+.principles summary::before { content: ""; position: absolute; left: calc(var(--edge) - var(--in) - 3.4rem); top: 0.85rem; width: 2.2rem; height: 1.95rem; background: url('/assets/ink/number-1.png') 100% 50% / contain no-repeat; }
+.principle:nth-child(2) summary::before { background-image: url('/assets/ink/number-2.png'); }
+.principle:nth-child(3) summary::before { background-image: url('/assets/ink/number-3.png'); }
+.principle:nth-child(4) summary::before { background-image: url('/assets/ink/number-4.png'); }
+.principle:nth-child(5) summary::before { background-image: url('/assets/ink/number-5.png'); }
+.principles summary::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin: -0.25rem 0.25rem 0 0; border: solid var(--charcoal); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* The open row's title stays at the top of the screen while its text scrolls, so it can be closed from anywhere. */
+.principles [open] > summary { position: sticky; top: 0; z-index: 1; }
+.principles [open] > summary::after { margin-top: 0.3rem; transform: rotate(225deg); }
+.principles summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.principles summary:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+.principle-body { padding: 0.4rem 0 3rem; }
+/* A link to a row points at its text, because that is what makes the browser open it. The margin leaves room for the title. */
+.principle-body, .principles .example { scroll-margin-top: 5rem; }
+/* The principle is the section's lead: the heaviest text after the h2. */
+.why { font-size: var(--t-lead); line-height: 1.45; max-width: 40rem; text-wrap: pretty; }
+
+/* An example: whose it is in the margin, then Problem / What I did / Result as a definition list. */
+.example { margin-top: 2.2rem; }
+.example:first-child { margin-top: 0; }
+.example-label .eg-tag { display: block; font-weight: 600; }
+.eg-tag img { width: 6.4rem; margin-bottom: 0.5rem; }
+.example dl, .find dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.6rem 1rem; max-width: 46rem; align-content: start; }
+.example dt, .find dt { font-size: var(--t-box); line-height: 1.55; font-weight: 600; }
+.example dd, .find dd { margin: 0; font-size: var(--t-box); line-height: 1.55; }
+.example .limit { color: var(--amber-dark); }
+
+/* The doctrine example lists its rules as quotes in place of a Problem / Result list. */
+.doctrine-what { font-size: var(--t-box); }
+.rules { list-style: none; padding: 0.8rem 0 0; }
+.rules li { margin: 0; padding: 0.35rem 0; font-size: var(--t-lead); font-weight: 600; line-height: 1.35; }
+
+.close { font-size: var(--t-lead); max-width: 40rem; }
+
+/* The opening story, in the owner's words: a lead paragraph, then a finding. Its picture is a ring of what stands
+   behind an output, around the story's corrected price. A picture of an idea, so the four parts are equal: limits on
+   top and controls below, the firm ones filled, and the unknown one with no outer edge. Each step of the story starts
+   with the part of the ring it belongs to. SVG text is 17 units, about 15px on a 375px phone; the two prices are larger. */
+.story { padding-top: 1.5rem; }
+.story > * + * { margin-top: 1rem; }
+.story > p { max-width: 42rem; }
+.story > .find { margin-top: 2rem; }
+.story > .find + p { margin-top: 2rem; }
+.story .find dl { display: block; }
+.story .find .also { grid-column: 1 / -1; }
+.story .find dd + dt { margin-top: 0.8rem; }
+.story dt img { display: inline; width: 1.05rem; height: 1.05rem; margin-right: 0.5rem; vertical-align: -0.2rem; }
+.trust { margin: 0; max-width: 21rem; }
+.trust svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trust text { font-family: inherit; font-size: 17px; font-weight: 600; fill: var(--charcoal); }
+.trust .end { text-anchor: end; }
+.trust figcaption { margin-top: 0.7rem; font-size: var(--t-small); line-height: 1.5; color: var(--mid); }
+
+/* DIAGRAM (/approach only): one inline SVG, flat fills, thin rules, no gradients. The viewBox is 400
+   wide and the figure is capped at 30rem. Labels are 17 units, so about 13px on a 375px phone (the figure is 314px wide there); from
+   560px up they are 13 units. A step that waits is dashed and says so in words, so no meaning rests
+   on colour alone. Text pairs: charcoal on off-white and cream, off-white on forest (5.8:1). */
+.diagram { max-width: 30rem; margin: 0.9rem 0; }
+.diagram svg { display: block; width: 100%; height: auto;  }
+.diagram text { font-family: 'Libre Franklin', 'Franklin Gothic Book', Arial, sans-serif; font-size: 17px; fill: var(--charcoal); }
+.diagram .b { font-weight: 600; }
+.diagram .on { fill: var(--paper); }
+.diagram .box, .diagram .box-held, .diagram .fill-forest { stroke: var(--charcoal); stroke-width: 1.5; }
+.diagram .box, .diagram .box-held { fill: var(--paper); }
+.diagram .box-held { stroke-dasharray: 6 4; }
+.diagram .fill-forest { fill: var(--forest); }
+.diagram .ln { stroke: var(--charcoal); stroke-width: 1.5; fill: none; }
+@media (min-width: 560px) { .diagram text { font-size: 13px; } }
+
+/* CONTROLS (/controls only): the crosswalk table reads as entries, the row's name in the margin and its four cells
+   beside it with their labels, so nothing scrolls sideways. The column headings stay for screen readers. */
+main.controls > p { max-width: 42rem; }
+.controls .table-wrap { margin-top: 3rem; }
+#crosswalk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#crosswalk, #crosswalk tbody, #crosswalk tr, #crosswalk th, #crosswalk td { display: block; width: auto; }
+#crosswalk tbody tr { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.5rem; padding: 1.4rem 0 1.8rem; border-top: 1px solid var(--cream-dark); }
+#crosswalk th, #crosswalk td { border: 0; padding: 0; }
+#crosswalk tbody th { position: absolute; top: 1.4rem; left: calc(var(--side) - var(--in)); width: calc(var(--edge) - var(--side) - 1.4rem); color: var(--forest-dark); overflow-wrap: normal; }
+#crosswalk td::before { content: attr(data-label); display: block; font-weight: 600; }
+#crosswalk td[data-label="Gap"]::before { color: var(--amber-dark); }
+
+/* WORK: /work is one screen of four entries. Each opens its own page: /market-data, /ai-evaluation, /ai-controls and
+   the case studies. On those pages a section has findings, a limitation and a link to its repository. */
+.work-menu { margin-left: calc(-1 * var(--in)); padding-left: var(--in); }
+.work-menu ul { list-style: none; padding: 0; max-width: none; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.work-menu a { font-weight: 400; }
+main.work, main.cases { padding-top: 0.4rem; }
+main.work.overview { padding-top: 2.8rem; }
+.back { display: flex; flex-wrap: wrap; gap: 0.5rem 1.9rem; }
+main > .back { max-width: none; }
+
+main.work > .project + .project { margin-top: 5.5rem; }
+.project h1, .project h2, .find, .example { scroll-margin-top: 1rem; }
+.project > * + * { margin-top: 1rem; }
+.project > p { max-width: 42rem; }
+.project h1, .project h2 { margin-top: 0; text-wrap: balance; }
+.name-means { font-size: var(--t-small); color: var(--mid); }
+
+/* Findings: what was checked in the margin with a tick, a headline to scan, then two or three short labeled lines. The
+   limitation comes last, in gold, with the owner's triangle. */
+.finds { margin-top: 3rem; display: grid; gap: 3.2rem; }
+.project > .finds { margin-top: 3rem; }
+.find { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 0.7rem 2.5rem; }
+.find h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+.find.find-limit { display: block; min-height: 4.4rem; }
+.find.find-limit .fl-label { padding: 2.7rem 0 0; background: url('/assets/ink/limit.png') 0 0 / 1.6rem auto no-repeat; font-weight: 600; }
+.find-limit > p:last-child { max-width: 42rem; font-size: var(--t-box); }
+
+/* A link to a repository. No fetch and no image, so it works under the page's CSP. The whole block is the link. */
+.repo-card { display: block; max-width: 42rem; margin-top: 2.6rem; padding-top: 0.9rem; border-top: 1px solid var(--cream-dark); text-decoration: none; }
+.project > .repo-card { margin-top: 2.6rem; }
+.repo-name { display: flex; align-items: center; gap: 0.5rem; font-size: var(--t-box); overflow-wrap: anywhere; }
+.repo-name svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.repo-desc { display: block; margin-top: 0.2rem; font-size: var(--t-small); line-height: 1.5; color: var(--mid); }
+.repo-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; margin-top: 0.2rem; font-size: var(--t-small); color: var(--mid); }
+.repo-go { font-weight: 600; color: var(--charcoal); text-decoration: underline; text-underline-offset: 0.2em; }
+.repo-card:hover .repo-go { text-decoration-thickness: 2px; }
+.repo-badge { font-weight: 600; }
+
+/* ARTWORK: the owner's own drawings, put together by tools/build_drawings.py. Clear behind the lines. */
+.art { display: block; width: 100%; height: auto; }
+/* Where it sits: right of the opening text on /work and /approach, in the right-hand column of a case study. */
+.project > .art { float: right; width: 14rem; margin: 0.4rem 0 1rem 2rem; }
+.project > .chart, .project > .finds { clear: both; }
+.approach-intro > .art { float: right; width: 14rem; margin: 1.25rem 0 0 2rem; }
+.cases .example { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.5rem; align-items: start; }
+.cases .example dl { order: -1; }
+.cases .judged { display: block; }
+.judged-body { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1rem 2.5rem; }
+.judged-q { font-size: var(--t-box); font-weight: 600; }
+.judged blockquote { margin-top: 0.6rem; font-size: var(--t-box); line-height: 1.6; color: var(--charcoal); }
+.judged mark { background: none; color: inherit; border-bottom: 2px solid var(--forest); }
+.judged th, .judged td { border-width: 0 0 1px; padding: 0.4rem 0.75rem 0.5rem 0; overflow-wrap: normal; }
+.judged th { font-size: var(--t-small); }
+.judged th span { display: block; font-weight: 400; color: var(--mid); }
+.mark { width: 1.1rem; }
+.judged th:last-child, .judged td:last-child { padding-right: 0; }
+
+/* CHARTS (/work and /approach): static HTML and inline SVG, no script. SVG positions are percentages, so the
+   marks move with the column while text stays full size. Green marks the point of the chart and grey is
+   context. Every value is also readable as text, so no meaning rests on colour alone. Greys used for
+   marks keep 3:1 against white. */
+.chart { --chart-grey: #7f8681; --chart-rule: #dededa; max-width: 46rem; margin: 0; }
+.chart > * + * { margin-top: 0.8rem; }
+.chart svg { display: block; overflow: visible; }
+.chart text { font-family: inherit; fill: var(--charcoal); }
+.chart .rule { stroke: var(--chart-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart h3, .chart figcaption { margin: 0; font-size: var(--t-lead); font-weight: 600; line-height: 1.35; color: var(--charcoal); }
+.chart .chart-sub { margin-top: 0.2rem; font-size: var(--t-box); line-height: 1.5; color: var(--mid); }
+.chart .chart-src { font-size: var(--t-small); line-height: 1.5; color: var(--mid); }
+.project > .chart { margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid var(--charcoal); }
+.find > .chart { grid-column: 1 / -1; max-width: none; margin-top: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--chart-rule); }
+.find .chart figcaption { font-size: var(--t-box); }
+.example dd > .chart { margin: 0.9rem 0; }
+
+/* Pass line: a dot for the score, a line for its range, a dashed line to reach. */
+.ranges { width: 100%; border-collapse: collapse; font-size: var(--t-box); }
+.ranges th, .ranges td { padding: 0; border: 0; background: none; text-align: left; vertical-align: middle; }
+.ranges th { width: 11.5rem; font-weight: 400; color: var(--charcoal); }
+.ranges .score { width: 6.5rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ranges .none > * { height: 36px; color: var(--mid); }
+.ranges text { font-size: var(--t-small); fill: var(--mid); }
+.ranges .span { stroke: var(--forest); stroke-width: 2; }
+.ranges circle { fill: var(--forest); stroke: var(--paper); stroke-width: 2; }
+.ranges .pass { stroke: var(--mid); stroke-width: 1.5; stroke-dasharray: 6 4; }
+
+/* One dot per run: each row of dots is a line with zero-length dashes and round caps. */
+.dots { list-style: none; padding: 0; max-width: none; }
+.dots li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.25rem; margin: 0; padding: 0.6rem 0; }
+.dots p { font-size: var(--t-box); line-height: 1.35; }
+.dots strong { display: block; font-size: var(--t-lead); }
+.dots line { stroke: var(--chart-grey); stroke-width: 7.4; stroke-linecap: round; stroke-dasharray: 0 10; }
+.dots .refused line { stroke: var(--forest); }
+.dots .through line { stroke: var(--charcoal); }
+.dots .hole { stroke: var(--paper); stroke-width: 5; }
+
+/* Paired bars. */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.pairs ul { list-style: none; padding: 0; }
+.pairs li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); align-items: center; margin: 0.3rem 0 0; }
+.pairs p { font-weight: 600; }
+.pairs rect { fill: var(--chart-grey); }
+.pairs .one rect { fill: var(--forest); }
+.pairs text { font-size: var(--t-box); font-weight: 600; }
+
+/* Price line: the SVG stretches to the column, so its labels are HTML. */
+.price { position: relative; margin-left: 2.4rem; }
+.price svg { width: 100%; height: 15rem; }
+.price polyline { fill: none; stroke: var(--chart-grey); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.price .fixed { stroke: var(--forest); stroke-width: 2.5; }
+.price span { position: absolute; left: 1%; font-size: var(--t-box); line-height: 1.3; }
+.price .y { left: auto; right: 100%; margin-right: 0.5rem; transform: translateY(-50%); font-size: var(--t-small); color: var(--mid); }
+.price .y30 { top: 6.25%; }
+.price .y20 { top: 37.5%; }
+.price .y10 { top: 68.75%; }
+.price .y0 { top: 100%; }
+.price .missed { top: 25%; }
+.price .applied { top: 62.5%; font-weight: 600; }
+.price .note { left: 52%; top: 20%; max-width: 45%; color: var(--mid); }
+
+/* A corrected number: the old one printed, the new one written beside it. */
+.ba { display: flex; align-items: flex-end; gap: 1.5rem; }
+.ba b { display: block; font-size: var(--t-big); line-height: 1; letter-spacing: -0.03em; }
+.ba .was { width: 6.5rem; margin-bottom: 0.7rem; }
+.ba .to { width: 7rem; margin-bottom: 1.3rem; }
+.ba .is { width: 7rem; margin-bottom: 0.5rem; }
+.ba .now { width: 9.1rem; margin-bottom: -0.9rem; }
+.find .ba { gap: 0.7rem; margin-top: 1.6rem; }
+.find .ba b { font-size: 2.6rem; }
+.find .ba .was, .find .ba .is { width: 4rem; margin-bottom: 0.3rem; }
+.find .ba .to { width: 3rem; margin-bottom: 0.7rem; }
+.find .ba .now { width: 5.4rem; margin-bottom: -0.5rem; }
+.ba-what { margin-top: 1rem; font-size: var(--t-box); line-height: 1.45; }
+/* Read aloud but not shown. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.corrected-what { margin-top: 0.6rem; font-size: var(--t-box); line-height: 1.45; color: var(--mid); }
+
+/* A finding told along a line: each event stands over its dot. */
+.told > * { grid-column: 1 / -1; }
+.story-line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; margin-top: 0.6rem; padding: 0; list-style: none; }
+.story-line li { position: relative; margin: 0; padding: 1.7rem 1.6rem 0 0; font-size: var(--t-small); line-height: 1.5; }
+.story-line p { margin-top: 0.2rem; font-size: inherit; line-height: inherit; }
+.story-line li::before { content: ""; position: absolute; left: 0; right: 0; top: 0.45rem; border-top: 1px solid var(--light); }
+.story-line li::after { content: ""; position: absolute; left: 0; top: 0.1rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--charcoal); }
+.story-line li:last-child::before { right: auto; width: 0; }
+.story-line li:last-child::after { background: var(--forest); }
+
+@media (max-width: 640px) {
+  .ranges, .ranges tbody { display: block; }
+  .ranges tr { display: grid; grid-template-columns: 1fr auto; }
+  .ranges th, .ranges .score { width: auto; }
+  .ranges .plot { grid-column: 1 / -1; order: 1; }
+  .ranges .axis th, .ranges .axis .score { display: none; }
+  .ranges .none { grid-template-columns: 1fr; padding: 0.3rem 0; }
+  .ranges .none > * { height: auto; }
+  .dots li, .pairs { grid-template-columns: 1fr; gap: 0.4rem; }
+  .pairs { gap: 1rem; }
+  .price svg { height: 12rem; }
+  .story-line { grid-template-columns: 1fr; }
+  .story-line li { padding: 0 0 1.3rem 1.7rem; }
+  .story-line li::before { left: 0.35rem; right: auto; top: 0.6rem; bottom: -0.4rem; border: 0; border-left: 1px solid var(--light); }
+  .story-line li::after { top: 0.35rem; }
+  .story-line li:last-child::before { border: 0; }
+}
+
+/* HOME, and the personal pages (/working-with-me, /about, /corsica) */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 15.6rem; gap: 1.1rem 3.4rem; align-items: start; }
+.hero > h1, .hero > .name { grid-column: 1 / -1; }
+.hero-text > * + * { margin-top: 1.3rem; }
+.name { margin: 0.4rem 0 1.1rem -0.4rem; }
+.name img { width: 43.75rem; }
+.lead { font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.36; }
+.hero .lead { max-width: 24em; }
+.actions, .contact-list { display: flex; flex-wrap: wrap; gap: 0.4rem 1.9rem; list-style: none; padding: 0; max-width: none; }
+.contact-list li { margin: 0; }
+.hero .side { top: 9.7rem; }
+.portrait { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 46% 30%; }
+/* Each photo sits inside a frame of the owner's own pen lines, made to fit its shape by tools/build_ink.py. */
+.portrait, .pets-photo img { padding: 0.95rem; background: url('/assets/ink/frame-1.png') 0 0 / 100% 100% no-repeat; }
+.kid-photo .portrait { background-image: url('/assets/ink/frame-2.png'); }
+.pets-photo img { background-image: url('/assets/ink/frame-3.png'); }
+.pets-photo img + img { background-image: url('/assets/ink/frame-4.png'); }
+.kid-photo { margin: 0; }
+.kid-photo .portrait { object-position: center; }
+.home > section + section, .home > section + .part { margin-top: 5rem; }
+.home > section > h2, .part > h2 { margin-top: 0; }
+.home > section > h2 + *, .part > h2 + * { margin-top: 1.4rem; }
+
+/* Selected work on the home page: uneven on purpose. One project leads, some have a picture and two are only words. */
+.see img { width: 9.9rem; }
+.see img + img { width: 7.4rem; margin: 0.7rem 0 0 3.5rem; }
+.first h3 { margin: 0; font-size: var(--t-title); }
+.first .ba { margin-top: 2.1rem; }
+.first .ba-what { max-width: 17em; margin-top: 1.1rem; font-size: var(--t-h2); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.beside { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 2.8rem; }
+.beside > div > p { margin-top: 0.6rem; }
+.first .beside > div > p:not(.ba-what) { margin-top: 1.4rem; }
+.first .art { margin-top: 0.9rem; }
+.job { margin-top: 4.9rem; }
+.job h3 { margin: 0; font-size: var(--t-h2); }
+.job .beside { align-items: center; }
+.job .flip { grid-template-columns: 15.6rem minmax(0, 1fr); }
+.job > p { margin-top: 0.6rem; }
+.fixed img { width: 7rem; margin-bottom: 0.6rem; }
+.pen-line { width: 53.75rem; margin: 5rem 0 2.5rem -0.9rem; }
+
+/* Rows of a short name and what it is: the small projects, experience, skills, and what to expect. */
+.rows { list-style: none; padding: 0; max-width: none; }
+.rows > li, dl.rows { display: grid; grid-template-columns: 14.4rem minmax(0, 1fr); gap: 0 1.9rem; }
+.rows > li + li { margin-top: 1.5rem; }
+.rows h3 { margin: 0; }
+.rows p, .rows dd, .rows > li > span { max-width: 38rem; }
+.rows p + p { margin-top: 0.5rem; }
+.rows dt { font-weight: 600; }
+.rows dd + dt, .rows dd + dt + dd { margin-top: 1.1rem; }
+.when { color: var(--mid); }
+.jobs > li + li { margin-top: 0.6rem; }
+.under { margin-top: 1.4rem; }
+.contact { margin-top: 5rem; }
+.contact .contact-list { margin-top: 1.4rem; }
+.pets-photo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; max-width: 30rem; }
+.pets-photo figcaption { grid-column: 1 / -1; margin-top: 0.7rem; }
+
+/* Entries: /work, /corsica and the examples on /working-with-me. A picture, if there is one, stands to the right. */
+.cards { list-style: none; padding: 0; max-width: none; }
+.cards li + li { margin-top: 3rem; }
+.card { display: block; text-decoration: none; }
+.card:has(.art) { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; grid-auto-rows: max-content; column-gap: 2.8rem; min-height: 10rem; }
+.card > * { grid-column: 1; }
+.card > .art { grid-column: 2; grid-row: 1 / 9; }
+.card-name { margin: 0; font-size: var(--t-h2); }
+.home .card-name { font-size: var(--t-lead); }
+.home .card:has(.art) .card-name { font-size: var(--t-h2); }
+.card-what { display: block; max-width: 38rem; margin-top: 0.4rem; }
+.card-go { display: block; margin-top: 0.4rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.card-kind { font-weight: 600; }
+.work-cards li + li { margin-top: 1.6rem; }
+
+@media (min-width: 761px) { .story > .find { grid-template-columns: 19rem minmax(0, 1fr); } }
+
+/* NARROWER THAN 1000px: the rule moves to the edge of the page and the margin notes go back into the text. */
+@media (max-width: 1000px) {
+  :root { --edge: 0.75rem; --in: 2.75rem; --out: 2rem; }
+  .nav-brand { position: static; display: block; width: 9.5rem; margin-bottom: 0.4rem; }
+  .side, .fl-label, .example-label, .card-kind, #crosswalk tbody th { position: static; width: auto; }
+  .side { margin-top: 1.2rem; }
+  .side.see { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1.2rem; }
+  .see img { width: 7rem; }
+  .see img + img { width: 4.9rem; margin: 0; }
+  .fl-label { margin-bottom: 0.5rem; }
+  .tick, .find .fl-label { min-height: 1.7rem; }
+  .fl-label, .tick { background-size: 1.1rem auto !important; }
+  .tick:nth-child(4n+1) { background-size: 0.8rem auto !important; }
+  .find.find-limit .fl-label, .side .limit { min-height: 2.2rem; padding: 0.5rem 0 0 2rem; background-size: 1.3rem auto !important; }
+  .example-label { margin-bottom: 0.6rem; }
+  .example-label .eg-tag { display: inline; }
+  .example-label .eg-tag img { display: block; }
+  .example-label .eg-tag:not(.made-up)::after { content: ":"; }
+  .card-kind { display: block; margin-bottom: 0.15rem; }
+  .cases .example { grid-template-columns: minmax(0, 1fr) 11rem; }
+  .cases .example-label { grid-column: 1 / -1; order: -2; margin: 0; }
+  .cases .judged .example-label { margin-bottom: 0.9rem; }
+  .principles summary::before { position: static; flex: none; width: 1.4rem; height: 1.5rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) 13rem; gap: 1.1rem 2.2rem; }
+  .hero .side { grid-column: 1 / -1; }
+  .beside { grid-template-columns: minmax(0, 1fr) 13rem; gap: 2rem; }
+  .job .flip { grid-template-columns: 13rem minmax(0, 1fr); }
+  #crosswalk tbody th { grid-column: 1 / -1; }
+  .judged-body, .find { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  :root { --in: 2rem; --out: 1.1rem; }
+  body { font-size: var(--t-box); }
+  main { padding-top: 1.6rem; padding-bottom: 3rem; }
+  .site-nav { padding-top: 0.9rem; }
+  .nav-links { gap: 0 1.25rem; }
+  .work-menu ul { gap: 0 1.1rem; }
+  .hero, .beside, .job .flip, .cases .example, .rows > li, dl.rows, #crosswalk tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 1.3rem; }
+  .name { margin: 0; }
+  .hero .portrait { order: -1; max-width: 9.4rem; }
+  .hero > h1 { order: -2; }
+  .hero .kid-photo { order: -1; }
+  .hero > .art { max-width: 17rem; }
+  .project > .art, .approach-intro > .art { float: none; width: 100%; max-width: 16rem; margin: 1.25rem 0; }
+  .cases .example { gap: 1rem; }
+  .cases .example > .art, .beside > .art { max-width: 16rem; }
+  .beside { gap: 1.2rem; }
+  .job { margin-top: 3.4rem; }
+  .job > .side { margin-bottom: 0; }
+  .home > section + section, .home > section + .part, .contact { margin-top: 3.4rem; }
+  .pen-line { width: 100%; margin: 3.4rem 0 2rem; }
+  .rows > li + li { margin-top: 1.3rem; }
+  .rows dd + dt + dd { margin-top: 0; }
+  .jobs > li + li { margin-top: 0.8rem; }
+  .ba { gap: 0.8rem; }
+  .ba .was, .ba .is { width: 4.6rem; }
+  .ba .to { width: 3.9rem; margin-bottom: 0.8rem; }
+  .ba .now { width: 6.3rem; margin-bottom: -0.5rem; }
+  .card:has(.art) { grid-template-columns: minmax(0, 1fr) 5.5rem; column-gap: 1rem; min-height: 0; }
+  .home .card:has(.art) { display: flex; flex-direction: column; }
+  .home .card > .art { max-width: 15rem; order: 1; margin-top: 0.8rem; }
+  .example dl, .find dl { display: block; }
+  .example dd + dt, .find dd + dt { margin-top: 0.6rem; }
+  .finds { gap: 2.6rem; }
+  .judged th, .judged td { padding-right: 0.5rem; font-size: var(--t-small); }
+}
+@media print { *, *::before, *::after { print-color-adjust: exact; } }

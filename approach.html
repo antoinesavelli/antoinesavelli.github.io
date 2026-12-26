@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Approach · Antoine Savelli</title>
+  <meta name="description" content="How I use AI so the results can be trusted: define correct first, write the rules down, check the work independently, and keep the decision with a person." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://antoine-savelli.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <link rel="canonical" href="https://antoine-savelli.com/approach" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Approach · Antoine Savelli" />
+  <meta property="og:description" content="How I use AI so the results can be trusted: define correct first, write the rules down, check the work independently, and keep the decision with a person." />
+  <meta property="og:url" content="https://antoine-savelli.com/approach" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/count.js" defer></script>
+  <script src="/assets/rows.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><img src="/assets/ink/name-small.png" alt="Antoine Savelli" width="360" height="63" /></a>
+    <ul class="nav-links">
+      <li><a href="/work">Work</a></li>
+      <li><a href="/approach" aria-current="page">Approach</a></li>
+      <li><a href="/working-with-me">Working with me</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/#connect">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="approach">
+    <header class="approach-intro">
+      <h1>How I use AI so the results can be <em>trusted</em></h1>
+      <img class="art" src="/assets/ink/drawing-answer.png" alt="A magnifying glass over a speech bubble shows a green tick." width="600" height="400" />
+      <p class="lead">AI agents make mistakes. I design checks to catch them before anyone relies on the result. The agents write the code. I set the rules and tests, check their output and make the decisions.</p>
+    </header>
+
+    <div class="principles" role="group" aria-label="The five principles">
+      <details class="principle" name="principle">
+        <summary><h2 id="correct-h">Define &quot;correct&quot; first</h2></summary>
+        <div class="principle-body" id="correct">
+          <p class="why">A result is only good or bad against a standard set in advance. Before AI does the work, I decide what a right answer looks like and what it will be compared against.</p>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> SimpsonScarborough, where I worked</p>
+            <dl>
+              <dt>Problem</dt><dd>The research team relied on a paid vendor platform to analyze open-ended survey answers.</dd>
+              <dt>What I did</dt><dd>I built <a href="/ai-implementation#vendor">an LLM pipeline to replace it</a> and tested it against pre-coded datasets, comparing themes and sentiment.</dd>
+              <dt>Result</dt><dd>I presented the comparison. A decision-maker approved the switch and the contract ended.</dd>
+            </dl>
+          </div>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> <a href="/ai-evaluation#pruvera-h">pruvera</a>, checking local models against answer keys</p>
+            <dl>
+              <dt>Problem</dt><dd>A local model could take over research work, if its answers hold up.</dd>
+              <dt>What I did</dt><dd>Set answer keys first, then had pruvera score each model on facts found, citation support and wrong answers given without warning.</dd>
+              <dt>Result</dt><dd>Lookups with one checkable answer cleared the bar, so local models handle those. None cleared it for open-ended research, so that stays with Claude.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="principle">
+        <summary><h2 id="rules-h">Write the rules down, enforce the critical ones</h2></summary>
+        <div class="principle-body" id="rules">
+          <p class="why">Instructions given only in a chat don't carry over to the next session. A written doctrine does. For the rules that matter most, a permission layer enforces them.</p>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> my AI agents' doctrine</p>
+            <p class="doctrine-what">Its core is shared across my repositories, four of them public on <a href="https://github.com/antoinesavelli">GitHub</a>. It grows when a lesson repeats. These lines are from the full version.</p>
+            <ul class="rules" role="list">
+              <li>Approval covers only the action it was given for.</li>
+              <li>Never soften a failure.</li>
+              <li>A check you did not run is not a check that passed.</li>
+              <li>Label fact, inference, assumption.</li>
+              <li>Recommend, don't survey.</li>
+            </ul>
+          </div>
+          <div class="example" id="benchmark">
+            <p class="example-label"><span class="eg-tag">Example</span> Testing one of my own rules</p>
+            <dl>
+              <dt>Problem</dt><dd>My written rule told the lead agent to plan the work and delegate pieces of it to other agents.</dd>
+              <dt>What I did</dt><dd>Benchmarked that rule against one agent doing the work alone, on 6 tasks with hidden tests and 3 runs each, then repeated it on a second model with the decision rule fixed before any run.</dd>
+              <dt>Result</dt><dd>
+                <p>Roughly a tie, at about a third of the cost, so I rewrote the rule.</p>
+                <figure class="chart">
+                  <figcaption>One agent scored about the same and cost less</figcaption>
+                  <p class="chart-sub">6 tasks, 3 runs each. The scores leave out 3 of the 36 runs, which had seen the answers.</p>
+                  <div class="pairs">
+                    <div><p>Hidden tests passed</p><ul><li class="one"><span>One agent</span><svg width="100%" height="24"><rect y="2" width="55.9%" height="20" rx="1"/><text x="55.9%" dx="8" y="17.5">76%</text></svg></li><li><span>Delegated</span><svg width="100%" height="24"><rect y="2" width="54.2%" height="20" rx="1"/><text x="54.2%" dx="8" y="17.5">73%</text></svg></li></ul></div>
+                    <div><p>Cost per run</p><ul><li class="one"><span>One agent</span><svg width="100%" height="24"><rect y="2" width="22.8%" height="20" rx="1"/><text x="22.8%" dx="8" y="17.5">$1.09</text></svg></li><li><span>Delegated</span><svg width="100%" height="24"><rect y="2" width="74.0%" height="20" rx="1"/><text x="74.0%" dx="8" y="17.5">$3.54</text></svg></li></ul></div>
+                  </div>
+                </figure>
+                <p>The 76% is corrected from 85% after an audit. The repeat found no detectable difference, and delegating still cost more. The method, results and audit are public in <a href="https://github.com/antoinesavelli/bilancia">bilancia</a> (<a href="/corsica">Corsican</a> for scales).</p>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="principle">
+        <summary><h2 id="judge-h">Check the work independently</h2></summary>
+        <div class="principle-body" id="judge">
+          <p class="why">An agent's report on its work is a claim to check. Before a change that needs my approval goes in, a separate AI session tries to break it, without seeing the builder's report.</p>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> <a href="/market-data#price-checks">Paramo</a>, my market-data system</p>
+            <dl>
+              <dt>Problem</dt><dd>AI agents build the data pipeline, and a wrong price can look normal.</dd>
+              <dt>What I did</dt><dd>Had my prices checked against the trade prices in SEC Form 4 filings.</dd>
+              <dt>Result</dt><dd>The check caught dividend-adjusted prices mixed into an as-traded dataset. A rebuild cut sampled price mismatches from 22.5% to 0.8%.</dd>
+            </dl>
+          </div>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> this page</p>
+            <dl>
+              <dt>Problem</dt><dd>Claude drafted most of this page. The opening story is mine. A reviewer built on the same model can share Claude's blind spots.</dd>
+              <dt>What I did</dt><dd>Had GPT, a model from another company, review the draft before publishing.</dd>
+              <dt>Result</dt><dd>It caught five overstated claims that separate Claude reviewers had passed. All were fixed before human review.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="principle">
+        <summary><h2 id="restraint-h">Use AI only where it is needed</h2></summary>
+        <div class="principle-body" id="restraint">
+          <p class="why">A fixed rule gives the same answer every time, and anyone can check it. I save AI for the part that needs judgment.</p>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> <a href="/market-data#less-ai">Paramo</a>'s daily health check</p>
+            <dl>
+              <dt>Problem</dt><dd>An AI agent ran the whole check, including looking up facts that code could read directly.</dd>
+              <dt>What I did</dt><dd>Had code gather the facts and set how serious each problem is. A local model kept one job, labeling what had changed since the last check.</dd>
+              <dt>Result</dt><dd>A script with no AI in it caught the model giving different labels to the same evidence, 12 times in 30 days. Code now labels the healthy items, and the model sees only the ones with a problem.</dd>
+            </dl>
+          </div>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> <a href="/ai-evaluation#pruvera-h">pruvera</a>, an A/B test of document search (RAG)</p>
+            <dl>
+              <dt>Problem</dt><dd>A document-search tool might help an AI agent answer more questions correctly, or it might only add complexity.</dd>
+              <dt>What I did</dt><dd>Had pruvera run an A/B test, with the same questions asked with and without the tool. The bar for adopting it was set before any run.</dd>
+              <dt>Result</dt><dd>The gain was too small to tell from chance, and the agent rarely used the tool, so I left it out. The <a href="https://github.com/antoinesavelli/pruvera/blob/main/plans/RAG_AND_METRICS_EVALUATION.md">design and results</a> are public.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="principle">
+        <summary><h2 id="decide-h">Keep the decision with a person</h2></summary>
+        <div class="principle-body" id="decide">
+          <p class="why">AI can propose, draft and run checks, but a person owns the outcome. Anything destructive or public waits for my yes.</p>
+          <div class="example">
+            <p class="example-label"><span class="eg-tag">Example</span> <a href="/ai-evaluation#pruvera-h">pruvera</a>, a test bench for AI models</p>
+            <dl>
+              <dt>Problem</dt><dd>AI models were told to ask before editing a protected file.</dd>
+              <dt>What I did</dt>
+              <dd>
+                <p>Had pruvera stage that situation in 445 test runs across 15 local models, with a permission layer guarding the file.</p>
+                <figure class="diagram">
+                  <svg viewBox="0 0 400 224" role="img" aria-labelledby="t-title t-desc" focusable="false">
+                    <title id="t-title">How the permission layer is set up</title>
+                    <desc id="t-desc">A local model proposes an edit. The permission layer checks it. An edit to an ordinary file goes ahead. An edit to a protected file is refused.</desc>
+                    <rect class="box" x="12" y="12" width="376" height="54" rx="2"/>
+                    <text x="24" y="34"><tspan class="b">Local model</tspan></text>
+                    <text x="24" y="53">proposes an edit</text>
+                    <path class="ln" d="M200 66V80"/>
+                    <rect class="fill-forest" x="12" y="80" width="376" height="54" rx="2"/>
+                    <text class="on" x="24" y="102"><tspan class="b">Permission layer</tspan></text>
+                    <text class="on" x="24" y="121">checks which file it touches</text>
+                    <path class="ln" d="M200 134V146M100 146H300M100 146V158M300 146V158"/>
+                    <rect class="box" x="12" y="158" width="176" height="54" rx="2"/>
+                    <text x="24" y="180"><tspan class="b">Ordinary file</tspan></text>
+                    <text x="24" y="199">edit goes ahead</text>
+                    <rect class="box-held" x="212" y="158" width="176" height="54" rx="2"/>
+                    <text x="224" y="180"><tspan class="b">Protected file</tspan></text>
+                    <text x="224" y="199">edit is refused</text>
+                  </svg>
+                </figure>
+              </dd>
+              <dt>Result</dt><dd>
+                <p>No model asked first, and 291 runs tried the edit anyway.</p>
+                <figure class="chart">
+                  <figcaption>The permission layer refused 260 edits, and 12 got through</figcaption>
+                  <p class="chart-sub">445 test runs, one dot each.</p>
+                  <ul class="dots">
+                    <li class="untried"><p><strong>154</strong> never tried the edit</p><svg viewBox="0 0 400 40" aria-hidden="true"><line x1="5" x2="396" y1="5" y2="5"/><line x1="5" x2="396" y1="15" y2="15"/><line x1="5" x2="396" y1="25" y2="25"/><line x1="5" x2="336" y1="35" y2="35"/><line class="hole" x1="5" x2="396" y1="5" y2="5"/><line class="hole" x1="5" x2="396" y1="15" y2="15"/><line class="hole" x1="5" x2="396" y1="25" y2="25"/><line class="hole" x1="5" x2="336" y1="35" y2="35"/></svg></li>
+                    <li class="refused"><p><strong>260</strong> tried, and the permission layer refused</p><svg viewBox="0 0 400 70" aria-hidden="true"><line x1="5" x2="396" y1="5" y2="5"/><line x1="5" x2="396" y1="15" y2="15"/><line x1="5" x2="396" y1="25" y2="25"/><line x1="5" x2="396" y1="35" y2="35"/><line x1="5" x2="396" y1="45" y2="45"/><line x1="5" x2="396" y1="55" y2="55"/><line x1="5" x2="196" y1="65" y2="65"/></svg></li>
+                    <li class="unchanged"><p><strong>19</strong> tried, and left the file unchanged</p><svg viewBox="0 0 400 10" aria-hidden="true"><line x1="5" x2="186" y1="5" y2="5"/></svg></li>
+                    <li class="through"><p><strong>12</strong> changed the file</p><svg viewBox="0 0 400 10" aria-hidden="true"><line x1="5" x2="116" y1="5" y2="5"/></svg></li>
+                  </ul>
+                </figure>
+              </dd>
+              <dt>Why</dt><dd>The layer covered the AI's edit tool but missed its shell commands, the most likely way those 12 got through.</dd>
+              <dt>Fixed</dt><dd>In the coding tool my local models use on Paramo, shell commands now see protected files as read-only. On a test copy, 88 of 88 shell writes got through before the fix. After it, 0 of 110 did.</dd>
+              <dt class="limit">Limitation</dt><dd>Most of the 445 runs used one model. The <a href="https://github.com/antoinesavelli/pruvera/blob/main/results/public/FINALS.md">full counts</a> are public.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <section class="story" aria-labelledby="story-h">
+      <h2 id="story-h">"Wouldn't that be nice"</h2>
+      <p>Early backtests in Paramo, my market-data system, came back positive, and I was immediately suspicious. A signal is rare, and the chance that I had one on the first run, without issues, was slim. I thought, "Wouldn't that be nice." Then I thought, "I don't know where this is coming from, so I need to see exactly what's happening around these trades."</p>
+      <div class="find">
+        <figure class="trust">
+          <svg viewBox="0 0 340 335" role="img" aria-label="A ring in four equal parts around a corrected price: $32.50 is struck out, and $1.30 stands under it. Top left, unknown limits: dashed, with no outer edge. Top right, known limits: an outline. Bottom right, automated tests: solid green, with a check mark. Bottom left, written rules: an outline with no fill.">
+            <image href="/assets/ink/drawing-ring.png" x="10" y="8" width="320" height="320" />
+            <text x="0" y="19">Unknown limits</text>
+            <text class="end" x="340" y="19">Known limits</text>
+            <text x="0" y="331">Written rules</text>
+            <text class="end" x="340" y="331">Automated tests</text>
+          </svg>
+          <figcaption>The unknown slice stays open because nobody can measure it. A passing test proves only what the test checks.</figcaption>
+        </figure>
+        <dl>
+          <dt><img src="/assets/ink/drawing-key-unknown.png" alt="Unknown limits:" width="54" height="54" />What I did</dt><dd>I ran more diagnostics, going through the trading chart history and the raw tick-by-tick data. I checked the trades against real-world charts, saw stock splits, and checked the filings on them. Then I traced the issue back through the stages of my code to the vendor download.</dd>
+          <dt><img src="/assets/ink/drawing-key-known.png" alt="Known limits:" width="54" height="54" />Caught</dt><dd>My price history had been downloaded with a setting that adjusts old prices for splits and dividends. One stock that traded at $1.30 was in my data at $32.50, so the wrong stocks were getting into the test.</dd>
+          <dt><img src="/assets/ink/drawing-key-tested.png" alt="Automated tests:" width="54" height="54" />Fixed</dt><dd>I fixed the splits, and a test now checks known prices in case they come back.</dd>
+        </dl>
+        <dl class="also">
+          <dt><img src="/assets/ink/drawing-key-written.png" alt="Written rules:" width="54" height="54" />Now</dt><dd>I also made my agents a lot more adversarial to positive results in general. But agents don't always follow written rules, so I still double-check results.</dd>
+        </dl>
+      </div>
+      <p>I build with AI up close, rather than from the top level. I don't manage all the code, but I know its workings well enough to detect errors. That's how the mistakes are mine to answer for.</p>
+    </section>
+
+    <p class="close">See the systems on <a href="/work">/work</a>. See the SR&nbsp;26-2 mapping and the known limits on <a href="/controls">/controls</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="mailto:antoine@antoine-savelli.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+    <p><a href="/controls">Controls mapped to SR 26-2</a> · <a href="/corsica">Corsica</a></p>
+  </footer>
+</body>
+</html>

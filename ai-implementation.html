@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://antoine-savelli.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case studies · Antoine Savelli</title>
+  <meta name="description" content="Four case studies from SimpsonScarborough and HarrisX: an LLM benchmarked against a paid vendor, a live ETL pipeline into BigQuery, scripted survey data cleaning, and a market segmentation." />
+  <link rel="canonical" href="https://antoine-savelli.com/ai-implementation" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Case studies · Antoine Savelli" />
+  <meta property="og:description" content="Four case studies from SimpsonScarborough and HarrisX: an LLM benchmarked against a paid vendor, a live ETL pipeline into BigQuery, scripted survey data cleaning, and a market segmentation." />
+  <meta property="og:url" content="https://antoine-savelli.com/ai-implementation" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/count.js" defer></script>
+  <script src="/assets/rows.js" defer></script>
+  <link rel="stylesheet" href="/assets/slides.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><img src="/assets/ink/name-small.png" alt="Antoine Savelli" width="360" height="63" /></a>
+    <ul class="nav-links">
+      <li><a href="/work" aria-current="true">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/working-with-me">Working with me</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/#connect">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="approach cases">
+    <nav class="work-menu" aria-label="Work pages">
+      <ul>
+        <li><a href="/work"><span aria-hidden="true">&larr;</span> Back to Work</a></li>
+        <li><a href="/market-data">Market data</a></li>
+        <li><a href="/ai-evaluation">AI evaluation</a></li>
+        <li><a href="/ai-controls">AI controls</a></li>
+        <li><a href="/ai-implementation" aria-current="page">Past jobs</a></li>
+      </ul>
+    </nav>
+
+    <header class="approach-intro">
+      <h1>Case studies at SimpsonScarborough and HarrisX</h1>
+      <p class="lead">Four projects from my research analyst jobs, 2023 to 2025. At both firms I also weighted survey data and built crosstabs for client reports, mostly in SPSS.</p>
+      <p class="lead">At SimpsonScarborough I also used SQL for data operations and analytics, and R for research. I wrote some of it myself, and AI guided the more complicated joins.</p>
+    </header>
+
+    <div class="principles" role="group" aria-label="Four case studies">
+      <details class="principle" name="case">
+        <summary><h2 id="vendor-h">Replacing a survey-coding vendor with an LLM</h2></summary>
+        <div class="principle-body" id="vendor">
+          <div class="example">
+            <p class="example-label">SimpsonScarborough</p>
+            <img class="art" src="/assets/ink/drawing-scale.png" alt="A balance scale. A dollar sign is on one side and AI, in green, is on the other." width="600" height="400" />
+            <dl>
+              <dt>Problem</dt><dd>The research team paid a vendor platform to code open-ended survey responses.</dd>
+              <dt>What I did</dt><dd>With AI, I wrote the labeling guidelines (codebooks) that say how survey answers are sorted. I built an LLM pipeline that used them to code the responses, and benchmarked it against the vendor on pre-coded data from past client projects. I also wrote the team's prompt standards.</dd>
+              <dt>Result</dt><dd>I compared the two on theme and sentiment and presented the benchmark to the decision-maker. The firm ended the contract.</dd>
+              <dt class="limit">Limitation</dt><dd>Comparing the two doesn't prove either one was right. The human review wasn't finished when I left.</dd>
+            </dl>
+          </div>
+          <div class="example judged">
+            <p class="example-label"><span class="eg-tag made-up"><img src="/assets/ink/made-up.png" alt="Made up:" width="230" height="85" /></span> How one answer gets compared, then reviewed</p>
+            <div class="judged-body">
+              <div>
+                <p class="judged-q">What almost kept you from applying?</p>
+                <blockquote>"I loved the campus. But the website gave one price and my letter gave another, so <mark>I still don't know what I'd pay</mark>."</blockquote>
+              </div>
+              <table>
+                <thead><tr><td></td><th scope="col">Campus<span>Positive</span></th><th scope="col">Unclear cost<span>Negative</span></th><th scope="col">Cost too high<span>Negative</span></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Vendor</th><td><img class="mark" src="/assets/ink/tick-4.png" alt="Yes" width="50" height="71" /></td><td><img class="mark" src="/assets/ink/tick-4.png" alt="Yes" width="50" height="71" /></td><td></td></tr>
+                  <tr><th scope="row">LLM</th><td><img class="mark" src="/assets/ink/tick-4.png" alt="Yes" width="50" height="71" /></td><td></td><td><img class="mark" src="/assets/ink/tick-4.png" alt="Yes" width="50" height="71" /></td></tr>
+                  <tr><th scope="row">Human reviewer</th><td><img class="mark" src="/assets/ink/tick-4.png" alt="Yes" width="50" height="71" /></td><td><img class="mark" src="/assets/ink/tick-4.png" alt="Yes" width="50" height="71" /></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="case">
+        <summary><h2 id="etl-h">A live ETL pipeline from Qualtrics to BigQuery</h2></summary>
+        <div class="principle-body" id="etl">
+          <div class="example">
+            <p class="example-label">SimpsonScarborough</p>
+            <img class="art" src="/assets/ink/drawing-pipeline.png" alt="Loose papers fall into a funnel. A green pipe runs from it toward a bar chart." width="600" height="400" />
+            <dl>
+              <dt>Problem</dt><dd>The Data Operations team pulled survey data by hand every day to feed its reporting, which slowed turnaround and let errors in.</dd>
+              <dt>What I did</dt><dd>I built a live ETL pipeline, using SQL, from Qualtrics into Google BigQuery that fed a Tableau dashboard for the Data Operations team and external clients. AI tools helped me work through the Qualtrics API, the vendor's documentation and Tableau's configuration.</dd>
+              <dt>Result</dt><dd>The pipeline replaced the daily manual data pulls.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="case">
+        <summary><h2 id="cleaning-h">Scripts for survey data cleaning</h2></summary>
+        <div class="principle-body" id="cleaning">
+          <div class="example">
+            <p class="example-label">SimpsonScarborough</p>
+            <img class="art" src="/assets/ink/drawing-cleaning.png" alt="A green broom sweeps across a table of data. The cells on its left are messy and those on its right are tidy." width="600" height="400" />
+            <dl>
+              <dt>Problem</dt><dd>Every project began by cleaning survey exports, standardizing formats and getting files ready for analysis. Done by hand, it was slow and let errors in.</dd>
+              <dt>What I did</dt><dd>I used AI tools to write and refine Python and R scripts and Excel macros that automated the most repetitive cleaning steps, testing and adjusting each script before using it.</dd>
+              <dt>Result</dt><dd>Data preparation took two to eight hours less per project cycle, depending on scope, and became repeatable across projects.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+      <details class="principle" name="case">
+        <summary><h2 id="segment-h">Finding the rival's customers most likely to switch</h2></summary>
+        <div class="principle-body" id="segment">
+          <div class="example">
+            <p class="example-label">HarrisX</p>
+            <img class="art" src="/assets/ink/drawing-crowd.png" alt="A crowd of people. A magnifying glass picks out five of them in green." width="600" height="400" />
+            <dl>
+              <dt>Problem</dt><dd>A major client wanted to win customers from a rival and needed to know where to start.</dd>
+              <dt>What I did</dt><dd>I followed the daily qualitative discussions to learn what made people open to leaving. Then I used market segmentation on our survey data to pick out the rival's customers most likely to switch.</dd>
+              <dt>Result</dt><dd>I presented the segment to the client, covering who they were, what they wanted to buy and how satisfied they were. The client's feedback was positive.</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <p>How I use AI so the result can be trusted is on <a href="/approach">Approach</a>.</p>
+    <p class="back"><a class="button-quiet" href="/work"><span aria-hidden="true">&larr;</span> Back to Work</a></p>
+  </main>
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="mailto:antoine@antoine-savelli.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+    <p><a href="/controls">Controls mapped to SR 26-2</a> · <a href="/corsica">Corsica</a></p>
+  </footer>
+</body>
+</html>

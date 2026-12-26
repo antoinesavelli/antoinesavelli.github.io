@@ -1,0 +1,906 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (mailto:antoine@antoine-savelli.com)
+>> /Border [ 0 0 0 ] /Rect [ 349.1285 715.4 471.232 726.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://linkedin.com/in/antoine-savelli)
+>> /Border [ 0 0 0 ] /Rect [ 43.2 703.4 169.379 714.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/antoinesavelli)
+>> /Border [ 0 0 0 ] /Rect [ 182.413 703.4 289.0695 714.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://antoine-savelli.com)
+>> /Border [ 0 0 0 ] /Rect [ 302.1035 703.4 383.4045 714.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/antoinesavelli/market-data-checks)
+>> /Border [ 0 0 0 ] /Rect [ 128.58 395.8 331.43 407.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R ] /Contents 74 0 R /MediaBox [ 0 0 612 792 ] /Parent 73 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /StructParents 0 /Trans <<
+
+>> /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/K [ 11 0 R ] /ParentTree <<
+/Nums [ 0 [ 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 
+  22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 
+  38 0 R 39 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 51 0 R 52 0 R 55 0 R 
+  57 0 R 58 0 R 59 0 R 62 0 R 63 0 R 64 0 R 67 0 R 68 0 R 69 0 R 70 0 R ] ]
+>> /Type /StructTreeRoot
+>>
+endobj
+11 0 obj
+<<
+/K [ 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 
+  22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 38 0 R 39 0 R 40 0 R 51 0 R 
+  52 0 R 53 0 R 58 0 R 59 0 R 60 0 R 63 0 R 64 0 R 65 0 R 68 0 R 69 0 R 
+  70 0 R ] /P 10 0 R /S /Document
+>>
+endobj
+12 0 obj
+<<
+/K [ 0 ] /P 11 0 R /Pg 9 0 R /S /H1
+>>
+endobj
+13 0 obj
+<<
+/K [ 1 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+14 0 obj
+<<
+/K [ 2 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+15 0 obj
+<<
+/K [ 3 ] /P 11 0 R /Pg 9 0 R /S /H2
+>>
+endobj
+16 0 obj
+<<
+/K [ 4 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+17 0 obj
+<<
+/K [ 5 ] /P 11 0 R /Pg 9 0 R /S /H2
+>>
+endobj
+18 0 obj
+<<
+/K [ 6 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+19 0 obj
+<<
+/K [ 7 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+20 0 obj
+<<
+/K [ 8 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+21 0 obj
+<<
+/K [ 9 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+22 0 obj
+<<
+/K [ 10 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+23 0 obj
+<<
+/K [ 11 ] /P 11 0 R /Pg 9 0 R /S /H2
+>>
+endobj
+24 0 obj
+<<
+/K [ 12 ] /P 11 0 R /Pg 9 0 R /S /H3
+>>
+endobj
+25 0 obj
+<<
+/K [ 13 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+26 0 obj
+<<
+/K [ 14 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+27 0 obj
+<<
+/K [ 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R ] /P 11 0 R /S /L
+>>
+endobj
+28 0 obj
+<<
+/K [ 29 0 R ] /P 27 0 R /S /LI
+>>
+endobj
+29 0 obj
+<<
+/K [ 15 ] /P 28 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+30 0 obj
+<<
+/K [ 31 0 R ] /P 27 0 R /S /LI
+>>
+endobj
+31 0 obj
+<<
+/K [ 16 ] /P 30 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+32 0 obj
+<<
+/K [ 33 0 R ] /P 27 0 R /S /LI
+>>
+endobj
+33 0 obj
+<<
+/K [ 17 ] /P 32 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+34 0 obj
+<<
+/K [ 35 0 R ] /P 27 0 R /S /LI
+>>
+endobj
+35 0 obj
+<<
+/K [ 18 ] /P 34 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+36 0 obj
+<<
+/K [ 37 0 R ] /P 27 0 R /S /LI
+>>
+endobj
+37 0 obj
+<<
+/K [ 19 ] /P 36 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+38 0 obj
+<<
+/K [ 20 ] /P 11 0 R /Pg 9 0 R /S /H3
+>>
+endobj
+39 0 obj
+<<
+/K [ 21 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+40 0 obj
+<<
+/K [ 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R ] /P 11 0 R /S /L
+>>
+endobj
+41 0 obj
+<<
+/K [ 42 0 R ] /P 40 0 R /S /LI
+>>
+endobj
+42 0 obj
+<<
+/K [ 22 ] /P 41 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+43 0 obj
+<<
+/K [ 44 0 R ] /P 40 0 R /S /LI
+>>
+endobj
+44 0 obj
+<<
+/K [ 23 ] /P 43 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+45 0 obj
+<<
+/K [ 46 0 R ] /P 40 0 R /S /LI
+>>
+endobj
+46 0 obj
+<<
+/K [ 24 ] /P 45 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+47 0 obj
+<<
+/K [ 48 0 R ] /P 40 0 R /S /LI
+>>
+endobj
+48 0 obj
+<<
+/K [ 25 ] /P 47 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+49 0 obj
+<<
+/K [ 50 0 R ] /P 40 0 R /S /LI
+>>
+endobj
+50 0 obj
+<<
+/K [ 26 ] /P 49 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+51 0 obj
+<<
+/K [ 27 ] /P 11 0 R /Pg 9 0 R /S /H3
+>>
+endobj
+52 0 obj
+<<
+/K [ 28 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+53 0 obj
+<<
+/K [ 54 0 R 56 0 R ] /P 11 0 R /S /L
+>>
+endobj
+54 0 obj
+<<
+/K [ 55 0 R ] /P 53 0 R /S /LI
+>>
+endobj
+55 0 obj
+<<
+/K [ 29 ] /P 54 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+56 0 obj
+<<
+/K [ 57 0 R ] /P 53 0 R /S /LI
+>>
+endobj
+57 0 obj
+<<
+/K [ 30 ] /P 56 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+58 0 obj
+<<
+/K [ 31 ] /P 11 0 R /Pg 9 0 R /S /H3
+>>
+endobj
+59 0 obj
+<<
+/K [ 32 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+60 0 obj
+<<
+/K [ 61 0 R ] /P 11 0 R /S /L
+>>
+endobj
+61 0 obj
+<<
+/K [ 62 0 R ] /P 60 0 R /S /LI
+>>
+endobj
+62 0 obj
+<<
+/K [ 33 ] /P 61 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+63 0 obj
+<<
+/K [ 34 ] /P 11 0 R /Pg 9 0 R /S /H3
+>>
+endobj
+64 0 obj
+<<
+/K [ 35 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+65 0 obj
+<<
+/K [ 66 0 R ] /P 11 0 R /S /L
+>>
+endobj
+66 0 obj
+<<
+/K [ 67 0 R ] /P 65 0 R /S /LI
+>>
+endobj
+67 0 obj
+<<
+/K [ 36 ] /P 66 0 R /Pg 9 0 R /S /LBody
+>>
+endobj
+68 0 obj
+<<
+/K [ 37 ] /P 11 0 R /Pg 9 0 R /S /H2
+>>
+endobj
+69 0 obj
+<<
+/K [ 38 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+70 0 obj
+<<
+/K [ 39 ] /P 11 0 R /Pg 9 0 R /S /P
+>>
+endobj
+71 0 obj
+<<
+/Lang (en-US) /MarkInfo 76 0 R /PageMode /UseNone /Pages 73 0 R /StructTreeRoot 10 0 R /Type /Catalog 
+  /ViewerPreferences 75 0 R
+>>
+endobj
+72 0 obj
+<<
+/Author (Antoine Savelli) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Antoine Savelli, r\351sum\351) /Trapped /False
+>>
+endobj
+73 0 obj
+<<
+/Count 1 /Kids [ 9 0 R ] /Type /Pages
+>>
+endobj
+74 0 obj
+<<
+/Length 9863
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 43.2 726.8 cm
+/H1 <</MCID 0>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 18 Tf 22 TL (Antoine Savelli) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 714.8 cm
+/P <</MCID 1>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12 TL /F1 9.5 Tf 0 0 0 rg (Arlington, VA  ) Tj (|  ) Tj (Authorized to work in the US, no sponsorship needed  ) Tj (|  ) Tj (antoine@antoine-savelli.com) Tj (  ) Tj (|  ) Tj (408.833.3360) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 702.8 cm
+/P <</MCID 2>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12 TL /F1 9.5 Tf 0 0 0 rg (linkedin.com/in/antoine-savelli) Tj (  ) Tj (|  ) Tj (github.com/antoinesavelli) Tj (  ) Tj (|  ) Tj (antoine-savelli.com) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 680.8 cm
+/H2 <</MCID 3>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (SUMMARY) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 679.3 cm
+/Artifact BMC
+q
+.5 w
+1 J
+.827451 .827451 .827451 RG
+n 0 0 m 525.6 0 l S
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 651.3 cm
+/P <</MCID 4>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 10 Tf 12.5 TL (Data operations analyst for AI evaluation, data quality and market data. I test data and AI output before anyone relies) Tj T* (on it, and direct AI coding agents through written rules, tests and approval gates.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 629.3 cm
+/H2 <</MCID 5>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (SKILLS) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 627.8 cm
+/Artifact BMC
+q
+.5 w
+1 J
+.827451 .827451 .827451 RG
+n 0 0 m 525.6 0 l S
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 612.3 cm
+/P <</MCID 6>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm -0.01 Tw 12.5 TL /F2 10 Tf 0 0 0 rg (Data:) Tj /F1 10 Tf ( Data Quality Checks, Data Validation, ETL, BigQuery, Data Reconciliation, Point-in-Time Data, US Equities Data) Tj T* 0 Tw ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 599.8 cm
+/P <</MCID 7>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (AI Evaluation:) Tj /F1 10 Tf ( LLM Output Evaluation, Benchmarking, Evaluation Design, Data Labeling, Prompt Engineering) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 587.3 cm
+/P <</MCID 8>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Tools:) Tj /F1 10 Tf ( SQL and R \(hands-on\), SPSS, Microsoft Excel, Excel VBA, Tableau, Qualtrics) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 574.8 cm
+/P <</MCID 9>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Research:) Tj /F1 10 Tf ( Root Cause Analysis, Experiment Design, Pre-Registration, Survey Design, Statistical Analysis) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 562.3 cm
+/P <</MCID 10>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Languages:) Tj /F1 10 Tf ( English and French) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 540.3 cm
+/H2 <</MCID 11>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (EXPERIENCE) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 538.8 cm
+/Artifact BMC
+q
+.5 w
+1 J
+.827451 .827451 .827451 RG
+n 0 0 m 525.6 0 l S
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 520.3 cm
+/H3 <</MCID 12>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Paramo \226 Quantitative Research Platform) Tj /F1 10 Tf (  ) Tj (|  ) Tj (Arlington, VA) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 507.8 cm
+/P <</MCID 13>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10 Tf 12.5 TL (Data Operations Analyst, Founder \(January 2026 \226 Present\)) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 495.3 cm
+/P <</MCID 14>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10 Tf 12.5 TL (Self-directed research system for US equities. Research and backtesting only, not trading.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 470.3 cm
+/LBody <</MCID 15>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL (Caught dividend-adjusted prices mixed into an as-traded dataset by checking them against SEC Form 4 trade) Tj T* (prices; directed a rebuild that cut sampled price mismatches from 22.5% to 0.8%.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 445.3 cm
+/LBody <</MCID 16>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL -0.120556 Tw (Found severe split errors in 1,182 of 16,163 symbols with a full-universe price scan; directed the re-fetch and verified) Tj T* 0 Tw (the corrected history.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 420.3 cm
+/LBody <</MCID 17>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL (Uncovered backtests reading FINRA short-interest data about a week before publication; directed a fix that holds) Tj T* (each record back until it is public.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 395.3 cm
+/LBody <</MCID 18>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+BT 1 0 0 1 12 15 Tm 12.5 TL /F1 10 Tf 0 0 0 rg (Published market-data-checks, SQL checks for split, dividend and look-ahead errors, scored on made-up data with) Tj T* (planted defects: ) Tj (github.com/antoinesavelli/market-data-checks) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 370.3 cm
+/LBody <</MCID 19>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL (Tested one coding agent against plan-and-delegate teams on 6 tasks; the teams did no better and cost 1.6 to 3.2) Tj T* (times as much. Designed pruvera, which tests local AI models as coding agents, and directed its build.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 351.8 cm
+/H3 <</MCID 20>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (SimpsonScarborough) Tj /F1 10 Tf (  ) Tj (|  ) Tj (Alexandria, VA) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 339.3 cm
+/P <</MCID 21>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10 Tf 12.5 TL (Research Analyst \(June 2024 \226 December 2025\)) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 314.3 cm
+/LBody <</MCID 22>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL (Designed an LLM pipeline to code open-ended survey answers and tested it against the vendor on pre-coded data,) Tj T* (then presented the results. The firm ended the vendor's contract.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 289.3 cm
+/LBody <</MCID 23>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL (Built an AI-assisted Qualtrics-to-BigQuery pipeline in SQL that ended daily manual data pulls and fed a live Tableau) Tj T* (dashboard for external clients.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 276.8 cm
+/LBody <</MCID 24>> BDC
+q
+BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 2.5 Tm /F1 10 Tf 12.5 TL (Wrote SQL for data operations and analytics, and R for research; AI guided the more complicated joins.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 264.3 cm
+/LBody <</MCID 25>> BDC
+q
+BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 2.5 Tm /F1 10 Tf 12.5 TL (Drafted, with AI, the codebooks and coding guidelines the team used for open-ended survey answers.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 251.8 cm
+/LBody <</MCID 26>> BDC
+q
+BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 2.5 Tm /F1 10 Tf 12.5 TL (Coached 5 research analysts until they could set up their own Adverity data streams and work in Tableau.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 233.3 cm
+/H3 <</MCID 27>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (HarrisX \226 a Stagwell Inc. Company) Tj /F1 10 Tf (  ) Tj (|  ) Tj (Washington, DC) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 220.8 cm
+/P <</MCID 28>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10 Tf 12.5 TL (Market Research Analyst \(January 2023 \226 December 2023\)) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 208.3 cm
+/LBody <</MCID 29>> BDC
+q
+BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 2.5 Tm /F1 10 Tf 12.5 TL (Reworked the SPSS code behind a major monthly client KPI deliverable and added a sheet that catches errors.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 183.3 cm
+/LBody <</MCID 30>> BDC
+q
+BT 1 0 0 1 2 15 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 15 Tm /F1 10 Tf 12.5 TL (Led a cable client's market analysis during a senior analyst's leave, tracing shifts to demographic change, and) Tj T* (presented it to the client, which renewed.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 164.8 cm
+/H3 <</MCID 31>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Independent Consultant for a Ph.D. Candidate) Tj /F1 10 Tf (  ) Tj (|  ) Tj (Palo Alto, CA) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 152.3 cm
+/P <</MCID 32>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10 Tf 12.5 TL (Research Design Consultant \(February 2022 \226 April 2022\)) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 139.8 cm
+/LBody <</MCID 33>> BDC
+q
+BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 2.5 Tm /F1 10 Tf 12.5 TL (Built an Excel phrase-matching tool for thematic coding across 70+ qualitative studies.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 121.3 cm
+/H3 <</MCID 34>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Oregon Institute of Technology) Tj /F1 10 Tf (  ) Tj (|  ) Tj (Wilsonville, OR) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 108.8 cm
+/P <</MCID 35>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10 Tf 12.5 TL (Research Assistant \(June 2021 \226 August 2021\)) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 96.3 cm
+/LBody <</MCID 36>> BDC
+q
+BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 12 2.5 Tm /F1 10 Tf 12.5 TL (Cleaned and coded survey data from 350+ respondents with Excel VBA.) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 74.3 cm
+/H2 <</MCID 37>> BDC
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (EDUCATION) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 72.8 cm
+/Artifact BMC
+q
+.5 w
+1 J
+.827451 .827451 .827451 RG
+n 0 0 m 525.6 0 l S
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 57.3 cm
+/P <</MCID 38>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F2 10 Tf 0 0 0 rg (Oregon Institute of Technology) Tj /F1 10 Tf (, Wilsonville, OR) Tj T* ET
+Q
+EMC
+Q
+q
+1 0 0 1 43.2 44.8 cm
+/P <</MCID 39>> BDC
+q
+BT 1 0 0 1 0 2.5 Tm 12.5 TL /F1 10 Tf 0 0 0 rg (Bachelor of Science, Applied Psychology \(June 2022\)  ) Tj (|  ) Tj (Minor: Applied Statistics  ) Tj (|  ) Tj (GPA: 3.6, Cum Laude) Tj T* ET
+Q
+EMC
+Q
+ 
+endstream
+endobj
+75 0 obj
+<<
+/DisplayDocTitle true
+>>
+endobj
+76 0 obj
+<<
+/Marked true
+>>
+endobj
+xref
+0 77
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000500 00000 n 
+0000000680 00000 n 
+0000000858 00000 n 
+0000001031 00000 n 
+0000001225 00000 n 
+0000001479 00000 n 
+0000001860 00000 n 
+0000002138 00000 n 
+0000002196 00000 n 
+0000002253 00000 n 
+0000002310 00000 n 
+0000002368 00000 n 
+0000002425 00000 n 
+0000002483 00000 n 
+0000002540 00000 n 
+0000002597 00000 n 
+0000002654 00000 n 
+0000002711 00000 n 
+0000002769 00000 n 
+0000002828 00000 n 
+0000002887 00000 n 
+0000002945 00000 n 
+0000003003 00000 n 
+0000003083 00000 n 
+0000003136 00000 n 
+0000003198 00000 n 
+0000003251 00000 n 
+0000003313 00000 n 
+0000003366 00000 n 
+0000003428 00000 n 
+0000003481 00000 n 
+0000003543 00000 n 
+0000003596 00000 n 
+0000003658 00000 n 
+0000003717 00000 n 
+0000003775 00000 n 
+0000003855 00000 n 
+0000003908 00000 n 
+0000003970 00000 n 
+0000004023 00000 n 
+0000004085 00000 n 
+0000004138 00000 n 
+0000004200 00000 n 
+0000004253 00000 n 
+0000004315 00000 n 
+0000004368 00000 n 
+0000004430 00000 n 
+0000004489 00000 n 
+0000004547 00000 n 
+0000004606 00000 n 
+0000004659 00000 n 
+0000004721 00000 n 
+0000004774 00000 n 
+0000004836 00000 n 
+0000004895 00000 n 
+0000004953 00000 n 
+0000005005 00000 n 
+0000005058 00000 n 
+0000005120 00000 n 
+0000005179 00000 n 
+0000005237 00000 n 
+0000005289 00000 n 
+0000005342 00000 n 
+0000005404 00000 n 
+0000005463 00000 n 
+0000005521 00000 n 
+0000005579 00000 n 
+0000005732 00000 n 
+0000006031 00000 n 
+0000006091 00000 n 
+0000016006 00000 n 
+0000016050 00000 n 
+trailer
+<<
+/ID 
+[<518528a215c84a14b4352c860e87e43b><518528a215c84a14b4352c860e87e43b>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 72 0 R
+/Root 71 0 R
+/Size 77
+>>
+startxref
+16085
+%%EOF

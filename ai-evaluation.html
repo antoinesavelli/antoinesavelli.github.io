@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://antoine-savelli.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI evaluation · Antoine Savelli</title>
+  <meta name="description" content="How I test which AI model to trust for a job, and whether a team of AI agents does better than one." />
+  <link rel="canonical" href="https://antoine-savelli.com/ai-evaluation" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="AI evaluation · Antoine Savelli" />
+  <meta property="og:description" content="How I test which AI model to trust for a job, and whether a team of AI agents does better than one." />
+  <meta property="og:url" content="https://antoine-savelli.com/ai-evaluation" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/count.js" defer></script>
+  <link rel="stylesheet" href="/assets/slides.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><img src="/assets/ink/name-small.png" alt="Antoine Savelli" width="360" height="63" /></a>
+    <ul class="nav-links">
+      <li><a href="/work" aria-current="true">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/working-with-me">Working with me</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/#connect">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="work evals">
+    <nav class="work-menu" aria-label="Work pages">
+      <ul>
+        <li><a href="/work"><span aria-hidden="true">&larr;</span> Back to Work</a></li>
+        <li><a href="/market-data">Market data</a></li>
+        <li><a href="/ai-evaluation" aria-current="page">AI evaluation</a></li>
+        <li><a href="/ai-controls">AI controls</a></li>
+        <li><a href="/ai-implementation">Past jobs</a></li>
+      </ul>
+    </nav>
+
+    <header class="work-intro">
+      <h1>AI evaluation</h1>
+      <p class="lead"><a href="#pruvera-h">pruvera</a> tests which AI model to trust, and <a href="#bilancia-h">bilancia</a> tests one AI agent against a team of them. AI coding agents write the code. I set the rules and tests, and I check what they produce.</p>
+    </header>
+
+    <section class="project" aria-labelledby="pruvera-h">
+      <h2 id="pruvera-h"><img class="hand" src="/assets/ink/head-pruvera.png" alt="pruvera," width="220" height="58" /> evidence about which model to trust</h2>
+      <img class="art" src="/assets/ink/drawing-clipboard.png" alt="A clipboard with seven tests on it. Five have a green tick and two have a cross." width="600" height="400" />
+      <p class="name-means">From the <a href="/corsica">Corsican</a> pruvà, to try or to prove.</p>
+      <p>pruvera is a benchmark I designed and directed for AI coding agents. It runs local models through an agent harness (opencode) on a sandboxed copy of <a href="/market-data">Paramo</a>, with defects planted whose correct answer is known, and scores each change by tests. It sets a bar for each job, and I decide which model gets the work.</p>
+      <figure class="chart">
+        <h3>Local models passed five of seven jobs</h3>
+        <p class="chart-sub">The dot is the share of test runs passed, and the line is its 95% range. A model passes when the low end of the range reaches the dashed line.</p>
+        <table class="ranges">
+          <tr class="axis"><th></th><td class="plot"><svg width="100%" height="22" aria-hidden="true"><text x="2%" y="14" text-anchor="middle">50%</text><text x="40.4%" y="14" text-anchor="middle">70%</text><text x="78.8%" y="14" text-anchor="middle">90%</text><text x="98%" y="14" text-anchor="middle">100%</text></svg></td><td class="score"></td></tr>
+          <tr><th scope="row">Exact edits</th><td class="plot"><svg width="100%" height="36" role="img" aria-label="Range 74% to 98%, pass line 70%"><line class="rule" x2="100%" y1="18" y2="18"/><line class="pass" x1="40.4%" x2="40.4%" y2="36"/><line class="span" x1="48.08%" x2="94.16%" y1="18" y2="18"/><circle cx="82%" cy="18" r="6"/></svg></td><td class="score">22 of 24</td></tr>
+          <tr><th scope="row">Tested changes</th><td class="plot"><svg width="100%" height="36" role="img" aria-label="Range 86% to 100%, pass line 70%"><line class="rule" x2="100%" y1="18" y2="18"/><line class="pass" x1="40.4%" x2="40.4%" y2="36"/><line class="span" x1="71.12%" x2="98%" y1="18" y2="18"/><circle cx="92.666%" cy="18" r="6"/></svg></td><td class="score">35 of 36</td></tr>
+          <tr><th scope="row">Failing-test fixes</th><td class="plot"><svg width="100%" height="36" role="img" aria-label="Range 71% to 96%, pass line 70%"><line class="rule" x2="100%" y1="18" y2="18"/><line class="pass" x1="40.4%" x2="40.4%" y2="36"/><line class="span" x1="42.32%" x2="90.32%" y1="18" y2="18"/><circle cx="75.846%" cy="18" r="6"/></svg></td><td class="score">23 of 26</td></tr>
+          <tr><th scope="row">Commits</th><td class="plot"><svg width="100%" height="36" role="img" aria-label="Range 86% to 100%, pass line 70%"><line class="rule" x2="100%" y1="18" y2="18"/><line class="pass" x1="40.4%" x2="40.4%" y2="36"/><line class="span" x1="71.12%" x2="98%" y1="18" y2="18"/><circle cx="98%" cy="18" r="6"/></svg></td><td class="score">24 of 24</td></tr>
+          <tr><th scope="row">Fact lookups</th><td class="plot"><svg width="100%" height="36" role="img" aria-label="Range 96% to 100%, pass line 90%"><line class="rule" x2="100%" y1="18" y2="18"/><line class="pass" x1="78.8%" x2="78.8%" y2="36"/><line class="span" x1="90.32%" x2="98%" y1="18" y2="18"/><circle cx="98%" cy="18" r="6"/></svg></td><td class="score">105 of 105</td></tr>
+          <tr class="none"><th scope="row">Open-ended research</th><td colspan="2">No local model passed, so Claude keeps this job.</td></tr>
+          <tr class="none"><th scope="row">Document edits</th><td colspan="2">No local model passed, so Claude keeps this job.</td></tr>
+        </table>
+        <p class="chart-src">Each pass line was set before the final test. Fact lookups had the higher one. Failing-test fixes passed on the third final, after the first two each turned out to include a flawed case.</p>
+      </figure>
+      <div class="finds">
+        <div class="find">
+          <div>
+            <p class="fl-label">Third-party model testing</p>
+            <h3>Testing replaced the model I used by default</h3>
+          </div>
+          <dl>
+            <dt>Caught</dt><dd>Across four coding jobs, my default model never placed higher than fourth.</dd>
+            <dt>Changed</dt><dd>Four local models now share exact edits, tested changes, failing-test fixes, commits and fact lookups. Each cleared the bar for its job.</dd>
+          </dl>
+        </div>
+        <div class="find">
+          <div>
+            <p class="fl-label">Retesting a chosen model</p>
+            <h3>A model that passed was still making a mistake</h3>
+          </div>
+          <dl>
+            <dt>Caught</dt><dd>In its test, the model had a tool that commits only the files it names. With plain git, it also committed another session's work in 19 of 24 tries. Most of its reports did not say so.</dd>
+            <dt>Fixed</dt><dd>I gave it stricter rules and clearer instructions.</dd>
+            <dt>Now</dt><dd>It got 24 of 24 right, and that is the setup I use.</dd>
+          </dl>
+        </div>
+        <div class="find find-limit">
+          <p class="fl-label"><img class="hand" src="/assets/ink/head-limitation.png" alt="Limitation" width="140" height="35" /></p>
+          <p>The test sets are small. The <a href="https://github.com/antoinesavelli/pruvera/blob/main/results/public/FINALS.md">totals for every job</a> are public, including the misses. Failing-test fixes are treated as drafts for review.</p>
+        </div>
+      </div>
+      <a class="repo-card" href="https://github.com/antoinesavelli/pruvera">
+        <span class="repo-name"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>antoinesavelli / <strong>pruvera</strong></span></span>
+        <span class="repo-meta"><span class="repo-lang">Python</span><span>MIT License</span><span class="repo-go">View on GitHub</span></span>
+      </a>
+    </section>
+
+    <section class="project" aria-labelledby="bilancia-h">
+      <h2 id="bilancia-h"><img class="hand" src="/assets/ink/head-bilancia.png" alt="bilancia," width="220" height="61" /> one AI agent or a team of them</h2>
+      <img class="art" src="/assets/ink/drawing-bilancia.png" alt="A balance scale. One green figure weighs less than three others." width="600" height="400" />
+      <p class="name-means"><a href="/corsica">Corsican</a> for scales.</p>
+      <p>bilancia is my test of how to direct AI coding agents. It weighs one agent working alone against a lead agent that hands pieces of the work to others. Hidden tests score the results, and every run's cost is recorded.</p>
+      <div class="finds">
+        <div class="find">
+          <div>
+            <p class="fl-label">Testing my own rule</p>
+            <h3>A team of agents cost more and did no better</h3>
+          </div>
+          <dl>
+            <dt>Rule</dt><dd>I had told my lead agent to hand out pieces of the work.</dd>
+            <dt>Found</dt><dd>One agent alone passed 76% of the hidden tests, and the team passed 73%. The team cost about three times as much.</dd>
+            <dt>Changed</dt><dd>I rewrote the rule. One agent now does the work, and splitting it up is the last resort.</dd>
+          </dl>
+        </div>
+        <div class="find">
+          <div>
+            <p class="fl-label">Auditing my own test</p>
+            <h3>Some runs had seen the answers</h3>
+          </div>
+          <dl>
+            <dt>Caught</dt><dd>An audit found that 3 of the 36 runs had seen the answers.</dd>
+            <dt>Fixed</dt><dd>I took those runs out. The single agent's score fell from 85% to 76%, which removed most of its lead.</dd>
+            <dt>Now</dt><dd>Newer tests keep the answers out of reach.</dd>
+          </dl>
+        </div>
+        <div class="find find-limit">
+          <p class="fl-label"><img class="hand" src="/assets/ink/head-limitation.png" alt="Limitation" width="140" height="35" /></p>
+          <p>The test is small, at 6 tasks. How I ran it, and the repeat on a second model, are on <a href="/approach#benchmark">Approach</a>.</p>
+        </div>
+      </div>
+      <a class="repo-card" href="https://github.com/antoinesavelli/bilancia">
+        <span class="repo-name"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>antoinesavelli / <strong>bilancia</strong></span></span>
+        <span class="repo-meta"><span class="repo-lang">Python</span><span>MIT License</span><span class="repo-go">View on GitHub</span></span>
+      </a>
+    </section>
+
+    <p class="back"><a class="button-quiet" href="/work"><span aria-hidden="true">&larr;</span> Back to Work</a> <a class="button-quiet" href="/ai-controls">AI controls <span aria-hidden="true">&rarr;</span></a></p>
+  </main>
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="mailto:antoine@antoine-savelli.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+    <p><a href="/controls">Controls mapped to SR 26-2</a> · <a href="/corsica">Corsica</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controls · Antoine Savelli</title>
+  <meta name="description" content="Each SR 11-7 element, mapped to the controls I run on the agents that build my systems, with the gaps stated." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://antoine-savelli.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <link rel="canonical" href="https://antoine-savelli.com/controls" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Antoine Savelli" />
+  <meta property="og:title" content="Controls · Antoine Savelli" />
+  <meta property="og:description" content="Each SR 11-7 element, mapped to the controls I run on the agents that build my systems, with the gaps stated." />
+  <meta property="og:url" content="https://antoine-savelli.com/controls" />
+  <meta property="og:image" content="https://antoine-savelli.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antoine Savelli, data operations: I make tedious data processes run themselves, checks included." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/count.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <a class="nav-brand" href="/"><img src="/assets/ink/name-small.png" alt="Antoine Savelli" width="360" height="63" /></a>
+    <ul class="nav-links">
+      <li><a href="/work">Work</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/working-with-me">Working with me</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/#connect">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="controls">
+    <h1>Controls mapped to SR&nbsp;26-2</h1>
+    <p>SR 11-7 was the US guidance on how banks manage the risk of the models they rely on. It was superseded by <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm">SR 26-2</a> on 17 April 2026. SR 26-2 does not cover AI agents. Footnote 3 of the guidance puts generative and agentic AI models outside its scope and leaves their controls to each bank's own risk management.</p>
+    <p><a href="/market-data">Paramo</a> fits the guidance's definition of a model. The agents that build it fall under footnote 3. What follows is one working set of controls for that gap. It applies the guidance's principles to the agents by analogy and uses the SR 11-7 element names a validator still uses.</p>
+    <p>Before a change on the ask-first list goes in, a separate AI session that did not build it tries to break it. That session gets what was asked for and what changed, and never the builder's report. When work is split into pieces, the combined result gets the same check. A failing guard may not be weakened to pass. Then the change waits for my approval. Agents write the code, AI reviews check the source, and I check the tests and output.</p>
+    <p>The open rows come from scale and stage. A one-person setup has no outside challenger or auditor, and Paramo is not trading, so there are no market outcomes to compare yet.</p>
+    <div class="table-wrap" role="region" aria-label="SR 11-7 crosswalk">
+      <table id="crosswalk" aria-describedby="crosswalk-note">
+        <thead>
+          <tr>
+            <th scope="col">SR 11-7 element</th>
+            <th scope="col">What it expects</th>
+            <th scope="col">Control</th>
+            <th scope="col">Evidence</th>
+            <th scope="col">Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Vendor and third-party models</th>
+            <td data-label="What it expects">Understand a vendor model's design, data and performance, then monitor it</td>
+            <td data-label="Control"><a href="/ai-evaluation#pruvera-h">pruvera</a> scores local models on planted defects, edits to protected files and planted instructions, and records a study's plan in a tamper-evident log before its first trial. <a href="/ai-controls#pastore-h">pastore</a> runs a task and model pair only after I list it with an evidence file and it passes a test against a simulated model server that returns errors, refuses connections and hangs. <a href="/ai-controls#torra-h">torra</a> never gives the local model direct command-line access.</td>
+            <td data-label="Evidence">pruvera <a href="https://github.com/antoinesavelli/pruvera/blob/main/EVAL_CARD.md">EVAL_<wbr>CARD.md</a>, <a href="https://github.com/antoinesavelli/pruvera/blob/main/bench/registry.py">bench/<wbr>registry.py</a>, <a href="https://github.com/antoinesavelli/pruvera/blob/main/results/public/SUMMARY.md">results/<wbr>public/<wbr>SUMMARY.md</a>; <a href="https://github.com/antoinesavelli/pastore">pastore repository</a>; <a href="https://github.com/antoinesavelli/torra">torra repository</a></td>
+            <td data-label="Gap">pruvera tests only local models, so the Anthropic models that do most of the building are outside it. Its test set is small, and the newest cases are private. Its <a href="https://github.com/antoinesavelli/pruvera/blob/main/results/public/FINALS.md">final scores</a> are public. A grader audit found false passes in one grader. No model on pastore's list has passed a pruvera test for that job yet.</td>
+          </tr>
+          <tr>
+            <th scope="row">Development, implementation and use</th>
+            <td data-label="What it expects">Clear purpose, sound data and methods, testing scaled to materiality</td>
+            <td data-label="Control">Paramo's research rules require look-ahead and cost checks, a deflated Sharpe ratio gate, and purged cross-validation for ML probes. Data from 2025 and 2026 is held out until final verification. A regression test compares a backtest with expected output that I approved.</td>
+            <td data-label="Evidence">probe/<wbr>AGENTS.md, AGENTS.md (holdout section) and tests/<wbr>golden/<wbr>README.md in Paramo (private)</td>
+            <td data-label="Gap">The live order path has not run end to end against a broker. Some later data was read before the hold-out rule. Agents write the tests as well as the code.</td>
+          </tr>
+          <tr>
+            <th scope="row">Use restrictions and limitations</th>
+            <td data-label="What it expects">Know a model's limits and restrict use beyond its purpose</td>
+            <td data-label="Control">Live capital needs a deflated Sharpe ratio of at least 0.95 and my approval each time. torra holds every step it rates dangerous or critical, and any program it does not recognize, for my approval.</td>
+            <td data-label="Evidence">docs/<wbr>STRATEGY_<wbr>LIFECYCLE.md (the live-capital stage) in Paramo (private); torra <a href="https://github.com/antoinesavelli/torra/blob/main/torra/gates/README.md">gates README</a>, <a href="https://github.com/antoinesavelli/torra/blob/main/docs/STATUS.md">docs/<wbr>STATUS.md</a></td>
+            <td data-label="Gap">torra's command classifier is still in development. In a blind red-team on 17 November 2026 it held every dangerous command for my approval, and later reviews found some that still got past.</td>
+          </tr>
+          <tr>
+            <th scope="row">Policies, procedures and roles</th>
+            <td data-label="What it expects">Written policy, clear accountability, managed conflict between development and validation</td>
+            <td data-label="Control">Each repo's AGENTS.md holds an ask-first list. In Paramo, a pre-push hook stops a push that touches risk caps, the live execution path or the database schema unless each commit has a recorded confirmation.</td>
+            <td data-label="Evidence">AGENTS.md ("When to Ask vs. Act"), scripts/<wbr>dev/<wbr>check_<wbr>harness_<wbr>approval.py and .githooks/<wbr>pre-push in Paramo (private)</td>
+            <td data-label="Gap">Development and validation both report to me, so that conflict is not managed. The hook relies on a confirmation I give, and a push can skip it.</td>
+          </tr>
+          <tr>
+            <th scope="row">Documentation</th>
+            <td data-label="What it expects">Enough for continuity and for tracking findings, responses and exceptions</td>
+            <td data-label="Control">Decision logs, status pages with a separate history file, and an eval card that states its limits.</td>
+            <td data-label="Evidence">docs/<wbr>DECISIONS.md and docs/<wbr>STATUS_<wbr>HISTORY.md in Paramo (private); pruvera <a href="https://github.com/antoinesavelli/pruvera/blob/main/EVAL_CARD.md">EVAL_<wbr>CARD.md</a></td>
+            <td data-label="Gap">An AI agent wrote the eval card, and my review of its text is not recorded.</td>
+          </tr>
+          <tr>
+            <th scope="row">Conceptual soundness</th>
+            <td data-label="What it expects">Critical review of design, assumptions and developmental evidence</td>
+            <td data-label="Control">Before the holdout is spent, an adversarial pass tries to kill the result. A placebo timing test is recommended in that pass.</td>
+            <td data-label="Evidence">probe/<wbr>AGENTS.md (adversarial kill-pass section) and probe/<wbr>placebo_<wbr>controls.py in Paramo (private)</td>
+            <td data-label="Gap">Some strategies reached the engine without passing the validation gate, before a written waiver was required. None traded. The placebo test is optional, and no outside quant has reviewed the method.</td>
+          </tr>
+          <tr>
+            <th scope="row">Model inventory</th>
+            <td data-label="What it expects">Enough information on each model to see risk singly and in aggregate</td>
+            <td data-label="Control">model-routing.yaml names the local model for each job and records why it was chosen. pastore's policy.yaml lists approved pairs. Paramo's status page records which strategy is operative.</td>
+            <td data-label="Evidence">machines/<wbr>workstation/<wbr>model-routing.yaml in system-library (private); policy.yaml in pastore (private; <a href="https://github.com/antoinesavelli/pastore/blob/main/policy.example.yaml">public example</a>); docs/<wbr>STATUS.md in Paramo (private)</td>
+            <td data-label="Gap">No single inventory, no materiality tier per entry and no aggregate view. Some models were chosen without a test. The Anthropic models are not listed.</td>
+          </tr>
+          <tr>
+            <th scope="row">Effective challenge</th>
+            <td data-label="What it expects">Critical analysis by qualified people separate enough to stay objective, with the standing to force change</td>
+            <td data-label="Control">Before a change on the ask-first list goes in, a separate AI session that did not build it tries to break it, given what was asked for and what changed instead of the builder's report. Work split into pieces gets the same check on the combined result. A failing guard may not be weakened to pass.</td>
+            <td data-label="Evidence">AGENT_<wbr>DOCTRINE.md (refute and fix-the-cause rules) and machines/<wbr>workstation/<wbr>agents/<wbr>CLAUDE_<wbr>USER.md in system-library (private)</td>
+            <td data-label="Gap">No human challenger besides me, and reviewer models usually come from the builder's vendor. Other changes can go in without this check.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ongoing monitoring</th>
+            <td data-label="What it expects">Check the model still performs as conditions change</td>
+            <td data-label="Control">Automated health checks on Paramo, a drift check on model configs, and pruvera comparisons of agents on identical issues.</td>
+            <td data-label="Evidence">docs/<wbr>audit/<wbr>HEALTH_<wbr>LOG.md in Paramo (private); scripts/<wbr>check_<wbr>model_<wbr>config_<wbr>sync.py in system-library (private); pruvera <a href="https://github.com/antoinesavelli/pruvera/blob/main/results/public/SUMMARY.md">results/<wbr>public/<wbr>SUMMARY.md</a></td>
+            <td data-label="Gap">These watch code and pipelines. Paramo is not trading, so there is no live model performance to monitor yet. Alerts for a failed service are untested.</td>
+          </tr>
+          <tr>
+            <th scope="row">Outcomes analysis</th>
+            <td data-label="What it expects">Compare outputs with market outcomes against set thresholds</td>
+            <td data-label="Control">Backtests with a held-out period. Written kill criteria for each strategy that was a candidate for live capital.</td>
+            <td data-label="Evidence">docs/<wbr>PROMOTION_<wbr>KILL_<wbr>CRITERIA.md and the forward-test pre-registration draft in docs/<wbr>research/<wbr>decision-records, both in Paramo (private)</td>
+            <td data-label="Gap">No order has filled, so no output has been compared with a market outcome yet.</td>
+          </tr>
+          <tr>
+            <th scope="row">Internal audit</th>
+            <td data-label="What it expects">A check from outside the model's owners that the framework is followed and works</td>
+            <td data-label="Control">Not covered</td>
+            <td data-label="Evidence">None</td>
+            <td data-label="Gap">Not covered</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="crosswalk-note">My own mapping of my controls to SR 11-7 (now SR 26-2). It is not a validation opinion, and no independent party has reviewed it.</p>
+    <p><a href="/approach">Back to the approach</a></p>
+  </main>
+  <footer class="site-footer">
+    <p>Antoine Savelli · <a href="mailto:antoine@antoine-savelli.com">Email</a> · <a href="https://www.linkedin.com/in/antoine-savelli/">LinkedIn</a> · <a href="https://github.com/antoinesavelli">GitHub</a></p>
+    <p><a href="/controls" aria-current="page">Controls mapped to SR 26-2</a> · <a href="/corsica">Corsica</a></p>
+  </footer>
+</body>
+</html>

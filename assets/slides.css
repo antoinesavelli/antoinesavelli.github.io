@@ -1,0 +1,31 @@
+/* /work and the four pages under it: they read as slides. Opening one from /work, or going from one to the next,
+   slides it in from the right, and going back to /work slides the other way. They are plain links, so with no
+   support for page transitions, or with reduced motion on, they just open the page. Only these pages link this
+   file, so no other page change animates. No script. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* The site menu and the row of links under it are their own pictures and hold still on top, wherever the old page
+   was scrolled to. Everything under them is one picture per page, so the new one pushes the old one off with no
+   fade and no overlap. :only-child leaves a page that opens again (Work clicked on /work) without a slide. */
+:root { view-transition-class: page; }
+:root:has(.overview) { view-transition-name: overview; }
+:root:has(.market) { view-transition-name: market; }
+:root:has(.evals) { view-transition-name: evals; }
+:root:has(.limits) { view-transition-name: limits; }
+:root:has(.cases) { view-transition-name: cases; }
+.site-nav { view-transition-name: menu; background: var(--off-white); }
+.work-menu { view-transition-name: work-menu; }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-group(menu), ::view-transition-group(work-menu) { z-index: 1; animation: none; }
+::view-transition-old(menu), ::view-transition-old(work-menu) { display: none; }
+::view-transition-new(menu), ::view-transition-new(work-menu) { animation: none; }
+::view-transition-old(*.page):only-child { animation-name: to-left; }
+::view-transition-new(*.page):only-child { animation-name: from-right; }
+:root:has(.overview)::view-transition-old(*.page):only-child { animation-name: to-right; }
+:root:has(.overview)::view-transition-new(*.page):only-child { animation-name: from-left; }
+@keyframes to-left { to { transform: translateX(-100%); } }
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes to-right { to { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-100%); } }
